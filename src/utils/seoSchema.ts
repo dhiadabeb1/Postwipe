@@ -41,7 +41,6 @@ export const HOMEPAGE_ORGANIZATION_SCHEMA = {
     'Corporate online reputation compliance firm specializing in permanent Reddit thread deletion, review takedowns, news article removal, and Google/AI search de-indexing backed by Escrow.com.',
   email: 'support@postwipe.com',
   sameAs: [
-    'https://www.trustpilot.com/review/postwipe.com',
     'https://wa.me/21695022973',
   ],
   priceRange: 'From $300',

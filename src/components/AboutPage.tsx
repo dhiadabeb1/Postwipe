@@ -177,24 +177,6 @@ export function AboutPage({
                     </div>
                   </div>
                 </div>
-
-                <a
-                  href="https://www.trustpilot.com/review/postwipe.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block p-4 rounded-xl bg-[#0B0F19] hover:bg-slate-800/70 border border-emerald-500/40 transition-all group"
-                >
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-bold text-white text-sm flex items-center gap-1.5">
-                      <span className="text-emerald-400">★</span> Verified on Trustpilot
-                    </span>
-                    <span className="text-emerald-300 font-mono text-xs font-bold">4.9 / 5.0</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs text-slate-400 group-hover:text-slate-200">
-                    <span>Read independent verified client reviews</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
-                  </div>
-                </a>
               </div>
             </div>
           </div>

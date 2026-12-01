@@ -17,7 +17,6 @@
 
 ## Resources & Verification
 - [Insights & Compliance Guides](https://postwipe.com/[insights-url]): Briefings on online defamation compliance, Reddit escalation workflows, and search cache clearing.
-- [Trustpilot Client Reviews](https://www.trustpilot.com/review/postwipe.com): Independent verified client reviews and ratings for PostWipe.
 
 ## Contact & Free Quote
 - [Request a Free 12-Hour Audit / Quote](https://postwipe.com/[contact-quote-url]): Submit target URLs for a confidential feasibility assessment and fixed escrow quote.
