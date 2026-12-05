@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { PostWipeLogoMark } from './PostWipeLogoMark';
 import { buildDirectEmailUrl } from '../services/formSubmission';
+import { BUSINESS_CONFIG } from '../config/business';
 import {
   buildWhatsAppUrl,
   WEB3FORMS_ACCESS_KEY,
@@ -92,14 +93,14 @@ function buildGoogleCalendarUrl(params: {
   };
 
   const datesParam = `${formatGCalDate(startDate)}/${formatGCalDate(endDate)}`;
-  const title = `PostWipe Strategy Call (${params.caseId}) (${params.name})`;
+  const title = `PostWipe Eligibility Call (${params.caseId}) - ${params.name}`;
   const details = [
     `15-Minute Confidential Reddit Removal & Escrow Consultation`,
     `Case Reference: ${params.caseId}`,
     `Client: ${params.name} (${params.email})`,
     `Call Service: ${params.platform}`,
-    `Target Reddit URL: ${params.redditUrl}`,
-    `WhatsApp Direct Support: https://wa.me/21695022973`,
+    `Target URL: ${params.redditUrl}`,
+    `WhatsApp Support: ${BUSINESS_CONFIG.whatsAppUrl}`,
   ].join('\n');
 
   const query = new URLSearchParams({
@@ -149,7 +150,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
     const cleanName = callName.trim();
     const cleanEmail = callEmail.trim();
     const cleanPhone = callPhone.trim();
-    const cleanUrl = callUrl.trim() || 'To be discussed on call';
+    const cleanUrl = callUrl.trim() || 'To be shared on call';
     const slotSummary = `${selectedDayObj?.fullLabel || callDate} at ${callTimeSlot} (${detectedTimezone}) via ${callPlatform}`;
 
     const gcalUrl = buildGoogleCalendarUrl({
@@ -171,10 +172,10 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `New PostWipe Strategy Call Scheduled (${generatedCaseId}) - ${cleanName}`,
+          subject: `New PostWipe Call Request (${generatedCaseId}) - ${cleanName}`,
           from_name: 'PostWipe Calendar Desk',
           case_reference: generatedCaseId,
-          service_type: `15-Minute Strategy Call (${callPlatform})`,
+          service_type: `15-Minute Consultation (${callPlatform})`,
           name: cleanName,
           email: cleanEmail,
           phone_or_whatsapp: cleanPhone || 'Not provided',
@@ -193,7 +194,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
           name: cleanName,
           email: cleanEmail,
           url: cleanUrl,
-          company: cleanPhone ? `${callPlatform} • ${cleanPhone}` : callPlatform,
+          company: cleanPhone ? `${callPlatform} · ${cleanPhone}` : callPlatform,
           context: slotSummary,
         };
         setBookedCalendarUrl(gcalUrl);
@@ -201,7 +202,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
       } else {
         setCallError(
           data.message ||
-            'Unable to schedule call. Please verify your Web3Forms access key or reach out on WhatsApp.'
+            'Unable to schedule call. Please verify your details or reach out on WhatsApp.'
         );
       }
     } catch (err: unknown) {
@@ -227,23 +228,18 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
               <Calendar className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h3 id="schedule-call-title" className="font-display text-lg font-extrabold text-white">
-                  PostWipe Appointment Scheduler
-                </h3>
-                <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-950/80 border border-blue-500/40 text-blue-300 font-mono text-[10px] font-bold">
-                  GOOGLE CALENDAR &amp; MEET
-                </span>
-              </div>
+              <h2 id="schedule-call-title" className="font-display text-lg font-extrabold text-white">
+                Schedule an Eligibility Call
+              </h2>
               <p className="text-xs text-slate-400">
-                Book a confidential 15-minute Reddit removal &amp; Escrow consultation
+                15-minute review of your target link and Escrow.com process
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer flex items-center justify-center"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -256,26 +252,26 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
               <div className="flex items-center gap-3">
                 <PostWipeLogoMark className="w-9 h-9" />
                 <div>
-                  <div className="text-xs font-mono text-slate-400 uppercase font-bold">Host</div>
+                  <div className="text-xs font-mono text-slate-400 uppercase font-bold">Desk</div>
                   <div className="font-display font-extrabold text-sm text-white">
-                    PostWipe Senior Policy Team
+                    PostWipe Consultation Team
                   </div>
                 </div>
               </div>
 
               <div>
-                <h4 className="font-display text-xl font-extrabold text-white leading-snug">
-                  15-Min Reddit Removal Strategy Call
-                </h4>
+                <h3 className="font-display text-lg font-extrabold text-white leading-snug">
+                  15-Min Eligibility &amp; Escrow Call
+                </h3>
                 <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                  Live feasibility review of your target Reddit URL, Google/AI cache purge timeline, and Escrow.com milestone setup.
+                  Review whether your Reddit link qualifies under Reddit Rules or law, how Escrow.com milestones work, and expected timelines.
                 </p>
               </div>
 
               <div className="space-y-2.5 pt-2 text-xs text-slate-300 font-medium">
                 <div className="flex items-center gap-2.5">
                   <Clock className="w-4 h-4 text-[#60A5FA] shrink-0" />
-                  <span>15 Minutes • 1-on-1 Confidential</span>
+                  <span>15 Minutes · 1-on-1 Confidential</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Video className="w-4 h-4 text-[#60A5FA] shrink-0" />
@@ -288,16 +284,16 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
               </div>
 
               <div className="pt-2">
-                <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold mb-2">
+                <span className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold mb-2">
                   Select Call Service
-                </label>
+                </span>
                 <div className="space-y-1.5">
                   {(['Google Meet', 'WhatsApp Call', 'Phone Call'] as const).map((plat) => (
                     <button
                       key={plat}
                       type="button"
                       onClick={() => setCallPlatform(plat)}
-                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer min-h-[40px] ${
                         callPlatform === plat
                           ? 'bg-blue-950/80 border-[#2563EB] text-blue-200 shadow-xs'
                           : 'bg-[#0F172A] border-slate-700 text-slate-300 hover:border-slate-600'
@@ -320,7 +316,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
 
             <div className="p-3 rounded-xl bg-[#0F172A] border border-slate-800 text-[11px] text-slate-400 flex items-center gap-2">
               <Lock className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" />
-              <span>Protected by Mutual NDA &amp; Escrow.com</span>
+              <span>Handled confidentially · Mutual NDA on request</span>
             </div>
           </div>
 
@@ -333,16 +329,16 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
                   </div>
                   <div>
                     <span className="font-mono text-xs uppercase font-bold text-[#60A5FA]">
-                      Appointment Scheduled
+                      Request Received
                     </span>
-                    <h4 className="font-display text-xl font-extrabold text-white">
+                    <h3 className="font-display text-xl font-extrabold text-white">
                       Reference: {callBookedCase.caseId}
-                    </h4>
+                    </h3>
                   </div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#0B0F19] border border-slate-800 text-slate-300 text-sm leading-relaxed font-medium">
-                  Thank you for your submission. If you do not see our email reply within a few hours or if it lands in your spam folder, click below to chat with us instantly on WhatsApp.
+                  Thank you for your request. If you do not see our email confirmation within a few hours, click below to message us directly on WhatsApp.
                 </div>
 
                 <div className="rounded-xl bg-blue-950/40 border border-blue-500/30 p-4 font-mono text-xs space-y-1.5 text-slate-300">
@@ -351,7 +347,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
                     <strong className="text-white">{callBookedCase.name}</strong> ({callBookedCase.email})
                   </div>
                   <div>
-                    <span className="text-slate-400">When:</span>{' '}
+                    <span className="text-slate-400">Requested Time:</span>{' '}
                     <strong className="text-[#60A5FA]">{callBookedCase.context}</strong>
                   </div>
                 </div>
@@ -361,10 +357,10 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
                     href={bookedCalendarUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-sm py-3.5 px-5 rounded-xl shadow-md shadow-blue-600/30 transition-all cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-sm py-3.5 px-5 rounded-xl shadow-md shadow-blue-600/30 transition-all cursor-pointer min-h-[44px]"
                   >
                     <Calendar className="w-4 h-4" />
-                    <span>Add Appointment to Google Calendar</span>
+                    <span>Add Event to Google Calendar</span>
                     <ExternalLink className="w-4 h-4" />
                   </a>
 
@@ -372,7 +368,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
                     href={buildWhatsAppUrl(callBookedCase)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#0B0F19] hover:bg-slate-800 text-white border border-slate-700 font-extrabold text-sm py-3 px-5 rounded-xl transition-all cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#0B0F19] hover:bg-slate-800 text-white border border-slate-700 font-extrabold text-sm py-3 px-5 rounded-xl transition-all cursor-pointer min-h-[44px]"
                   >
                     <PhoneCall className="w-4 h-4 text-[#60A5FA]" />
                     <span>WhatsApp</span>
@@ -381,10 +377,10 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
 
                   <a
                     href={buildDirectEmailUrl(callBookedCase)}
-                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#0B0F19] hover:bg-slate-800 text-slate-200 border border-slate-700 font-extrabold text-xs py-3 px-5 rounded-xl transition-all cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#0B0F19] hover:bg-slate-800 text-slate-200 border border-slate-700 font-extrabold text-xs py-3 px-5 rounded-xl transition-all cursor-pointer min-h-[44px]"
                   >
                     <Mail className="w-4 h-4 text-[#60A5FA]" />
-                    <span>Dispatch Direct Email Copy</span>
+                    <span>Open Direct Email Copy</span>
                     <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
                   </a>
                 </div>
@@ -403,7 +399,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
                           key={d.isoDate}
                           type="button"
                           onClick={() => setCallDate(d.isoDate)}
-                          className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                          className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer min-h-[44px] ${
                             isSelected
                               ? 'bg-[#2563EB] border-[#2563EB] text-white shadow-sm'
                               : 'bg-[#0B0F19] border-slate-700 hover:border-blue-500 text-slate-300'
@@ -427,7 +423,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
                 <div>
                   <div className="flex items-center justify-between mb-2.5">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                      2. Select an Available Time ({selectedDayObj?.fullLabel})
+                      2. Select a Time ({selectedDayObj?.fullLabel})
                     </span>
                     <span className="text-[11px] font-mono text-[#60A5FA] font-semibold">
                       15-min slots
@@ -441,7 +437,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
                           key={slot}
                           type="button"
                           onClick={() => setCallTimeSlot(slot)}
-                          className={`py-2.5 px-3 rounded-xl border font-mono text-xs font-bold transition-all cursor-pointer ${
+                          className={`py-2.5 px-3 rounded-xl border font-mono text-xs font-bold transition-all cursor-pointer min-h-[42px] ${
                             isSelected
                               ? 'bg-blue-950/90 border-2 border-[#2563EB] text-blue-300'
                               : 'bg-[#0B0F19] border-slate-700 hover:border-blue-500 text-slate-300'
@@ -458,7 +454,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
                   <button
                     type="button"
                     onClick={() => setCallStep('details')}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-sm py-3.5 px-6 rounded-xl shadow-md shadow-blue-600/30 transition-all cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-sm py-3.5 px-6 rounded-xl shadow-md shadow-blue-600/30 transition-all cursor-pointer min-h-[44px]"
                   >
                     <span>
                       Continue with {selectedDayObj?.fullLabel} at {callTimeSlot}
@@ -473,7 +469,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
                   <div className="flex items-center gap-2 font-semibold text-blue-200">
                     <Calendar className="w-4 h-4 text-[#60A5FA]" />
                     <span>
-                      {selectedDayObj?.fullLabel} • {callTimeSlot} ({callPlatform})
+                      {selectedDayObj?.fullLabel} · {callTimeSlot} ({callPlatform})
                     </span>
                   </div>
                   <button
@@ -487,28 +483,30 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                    <label htmlFor="call-name" className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
                       Your Name *
                     </label>
                     <input
+                      id="call-name"
                       type="text"
                       required
                       value={callName}
                       onChange={(e) => setCallName(e.target.value)}
-                      placeholder="Alex Rivera"
+                      placeholder="Your name"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-[#0B0F19] text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/20 outline-none text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-                      Email for Calendar Invite *
+                    <label htmlFor="call-email" className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                      Email for Invite *
                     </label>
                     <input
+                      id="call-email"
                       type="email"
                       required
                       value={callEmail}
                       onChange={(e) => setCallEmail(e.target.value)}
-                      placeholder="alex@company.com"
+                      placeholder="you@company.com"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-[#0B0F19] text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/20 outline-none text-sm"
                     />
                   </div>
@@ -516,22 +514,24 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-                      Phone / WhatsApp Number
+                    <label htmlFor="call-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                      Phone / WhatsApp (Optional)
                     </label>
                     <input
+                      id="call-phone"
                       type="tel"
                       value={callPhone}
                       onChange={(e) => setCallPhone(e.target.value)}
-                      placeholder="+1 (555) 000-0000"
+                      placeholder="+1 555 000 0000"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-[#0B0F19] text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/20 outline-none text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                    <label htmlFor="call-url" className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
                       Target Reddit URL (Optional)
                     </label>
                     <input
+                      id="call-url"
                       type="url"
                       value={callUrl}
                       onChange={(e) => setCallUrl(e.target.value)}
@@ -552,17 +552,17 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
                   <button
                     type="button"
                     onClick={() => setCallStep('slot')}
-                    className="px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-bold cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-bold cursor-pointer min-h-[44px]"
                   >
                     ← Back to Calendar
                   </button>
                   <button
                     type="submit"
                     disabled={isCallSubmitting}
-                    className="inline-flex items-center gap-2 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white font-extrabold text-sm px-6 py-3 rounded-xl shadow-md shadow-blue-600/30 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white font-extrabold text-sm px-6 py-3 rounded-xl shadow-md shadow-blue-600/30 transition-all cursor-pointer min-h-[44px]"
                   >
                     <Calendar className="w-4 h-4" />
-                    <span>{isCallSubmitting ? 'Scheduling...' : 'Confirm & Create Invite'}</span>
+                    <span>{isCallSubmitting ? 'Submitting...' : 'Confirm & Create Invite'}</span>
                   </button>
                 </div>
               </form>

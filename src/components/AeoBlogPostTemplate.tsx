@@ -5,17 +5,18 @@ import {
   Calendar,
   Check,
   CheckCircle2,
-  Clock,
+  ExternalLink,
   Lock,
   ShieldCheck,
-  X,
+  UserCheck,
+  Minus,
 } from 'lucide-react';
+import { BUSINESS_CONFIG } from '../config/business';
 
 export interface AeoComparisonRow {
   criterion: string;
-  diyOrTraditional: string;
-  traditionalAgency: string;
-  postWipe: string;
+  doItYourself: string;
+  hirePostWipe: string;
 }
 
 export interface AeoArticleSection {
@@ -30,6 +31,12 @@ export interface AeoArticleSection {
     title: string;
     detail: string;
   }[];
+}
+
+export interface AeoSourceLink {
+  label: string;
+  url: string;
+  note?: string;
 }
 
 export interface AeoArticleFaq {
@@ -49,61 +56,55 @@ export interface AeoBlogPostData {
   updatedDate: string;
   updatedDateIso: string;
   readTime: string;
-  docketRef: string;
   tags: string[];
   sections: AeoArticleSection[];
   comparisonRows?: AeoComparisonRow[];
+  sources: AeoSourceLink[];
   faqs: AeoArticleFaq[];
 }
 
-export const DEFAULT_AEO_COMPARISON_ROWS: AeoComparisonRow[] = [
+export const DEFAULT_DIY_VS_POSTWIPE_ROWS: AeoComparisonRow[] = [
   {
-    criterion: 'Payment & Risk Model',
-    diyOrTraditional: 'Unpredictable legal fees or internal hours',
-    traditionalAgency: 'Upfront monthly retainers ($3,000 to $15,000/mo)',
-    postWipe: '100% Pay-on-Success ($0 upfront fee)',
+    criterion: 'Best suited for',
+    doItYourself:
+      'Clear first-time policy violations (obvious doxxing, impersonation, or DMCA copyright) where you have time to track forms',
+    hirePostWipe:
+      'Complex policy, harassment, or legal-channel submissions where an independent review and structured dossier help',
   },
   {
-    criterion: 'Escrow Protection',
-    diyOrTraditional: 'None (paid regardless of result)',
-    traditionalAgency: 'None (non-refundable billing cycles)',
-    postWipe: 'Escrow.com custody until verified deletion',
+    criterion: 'Upfront cost',
+    doItYourself: 'Free (uses official Reddit and Google self-service forms)',
+    hirePostWipe: `Free eligibility check; fixed quote (${BUSINESS_CONFIG.startingPrice}+) placed into Escrow.com only if you proceed`,
   },
   {
-    criterion: 'Lifetime Guarantee',
-    diyOrTraditional: 'No re-posting remediation',
-    traditionalAgency: 'Coverage ends when monthly payments stop',
-    postWipe: 'Lifetime Re-Deletion Guarantee included',
+    criterion: 'Payment protection',
+    doItYourself: 'No vendor involved',
+    hirePostWipe: 'Pay-on-success via Escrow.com; funds release only after agreed outcome is verified',
   },
   {
-    criterion: 'Removal Methodology',
-    diyOrTraditional: 'Moderator modmail or public comments',
-    traditionalAgency: 'Slow SEO microsites and press releases',
-    postWipe: 'Direct Trust & Safety, IP & legal takedowns',
+    criterion: 'Moderator contact',
+    doItYourself: 'Avoid messaging volunteer moderators privately about business disputes to prevent public screenshots',
+    hirePostWipe: 'We do not contact volunteer subreddit moderators; we submit through Reddit official reporting and legal channels',
   },
   {
-    criterion: 'Google & AI Search Purge',
-    diyOrTraditional: 'Waits weeks for natural crawler updates',
-    traditionalAgency: 'Source URL remains live in AI answers',
-    postWipe: 'Expedited 24 to 72h Google & AI cache wipe',
+    criterion: 'Search result follow-up',
+    doItYourself: 'You submit Google Outdated Content Removal yourself after Reddit deletes the post',
+    hirePostWipe: 'We submit Google Outdated Content requests after removal; recrawl timing depends on Google',
   },
   {
-    criterion: 'NDA Confidentiality',
-    diyOrTraditional: 'High risk of public moderator screenshots',
-    traditionalAgency: 'Broad third-party PR publishing footprint',
-    postWipe: 'Strict Mutual NDA with zero public trace',
+    criterion: 'Outcome certainty',
+    doItYourself: 'Depends on Reddit and Google review; not guaranteed',
+    hirePostWipe: 'Depends on Reddit and search engines; not guaranteed',
   },
 ];
-
-interface AeoQuickAnswerBoxProps {
-  quickAnswer: string;
-  label?: string;
-}
 
 export function AeoQuickAnswerBox({
   quickAnswer,
   label = 'Quick Answer',
-}: AeoQuickAnswerBoxProps) {
+}: {
+  quickAnswer: string;
+  label?: string;
+}) {
   return (
     <section
       aria-label={label}
@@ -120,71 +121,55 @@ export function AeoQuickAnswerBox({
   );
 }
 
-interface AeoComparisonTableProps {
+export function AeoComparisonTable({
+  heading = 'How does doing it yourself compare with hiring PostWipe?',
+  subheading = 'An honest comparison of free self-service reporting through Reddit and Google versus paid assistance via Escrow.com.',
+  rows = DEFAULT_DIY_VS_POSTWIPE_ROWS,
+}: {
   heading?: string;
   subheading?: string;
   rows?: AeoComparisonRow[];
-}
-
-export function AeoComparisonTable({
-  heading = 'How does PostWipe compare to DIY outreach and traditional ORM agencies?',
-  subheading = 'Side-by-side breakdown across escrow protection, pay-on-success pricing, source removal, and lifetime guarantees.',
-  rows = DEFAULT_AEO_COMPARISON_ROWS,
-}: AeoComparisonTableProps) {
+}) {
   return (
-    <section className="space-y-4 pt-2" aria-label="Service comparison">
+    <section className="space-y-4 pt-2" aria-label="Do it yourself versus hire PostWipe comparison">
       <div className="space-y-2">
         <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white leading-snug text-balance">
           {heading}
         </h2>
-        <p className="text-sm text-slate-300 leading-relaxed max-w-[68ch]">
-          {subheading}
-        </p>
+        <p className="text-sm text-slate-300 leading-relaxed max-w-[68ch]">{subheading}</p>
       </div>
 
       <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0B0F19]">
-        <table className="w-full min-w-[680px] text-left border-collapse">
+        <table className="w-full min-w-[560px] text-left border-collapse">
           <thead>
             <tr className="border-b border-slate-800 bg-[#0F172A] text-xs font-mono uppercase tracking-wider text-slate-300">
-              <th scope="col" className="py-3.5 px-4 sm:px-5 font-bold w-[22%]">
-                Evaluation Factor
+              <th scope="col" className="py-3.5 px-4 sm:px-5 font-bold w-[24%]">
+                Factor
               </th>
-              <th scope="col" className="py-3.5 px-4 sm:px-5 font-semibold text-slate-400 w-[25%]">
-                DIY / Internal Outreach
+              <th scope="col" className="py-3.5 px-4 sm:px-5 font-semibold text-slate-300 w-[38%]">
+                Do It Yourself (Free)
               </th>
-              <th scope="col" className="py-3.5 px-4 sm:px-5 font-semibold text-slate-400 w-[25%]">
-                Traditional Agencies
-              </th>
-              <th scope="col" className="py-3.5 px-4 sm:px-5 font-bold text-[#60A5FA] bg-blue-950/25 w-[28%]">
-                PostWipe Compliance
+              <th scope="col" className="py-3.5 px-4 sm:px-5 font-bold text-[#60A5FA] bg-blue-950/25 w-[38%]">
+                Hire PostWipe (Escrow.com)
               </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800/80 text-xs sm:text-[13.5px]">
             {rows.map((row) => (
               <tr key={row.criterion} className="hover:bg-slate-900/40 transition-colors">
-                <th
-                  scope="row"
-                  className="py-3.5 px-4 sm:px-5 font-bold text-white align-top"
-                >
+                <th scope="row" className="py-3.5 px-4 sm:px-5 font-bold text-white align-top">
                   {row.criterion}
                 </th>
-                <td className="py-3.5 px-4 sm:px-5 text-slate-400 align-top">
+                <td className="py-3.5 px-4 sm:px-5 text-slate-300 align-top">
                   <span className="inline-flex items-start gap-2">
-                    <X className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{row.diyOrTraditional}</span>
+                    <Minus className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-1" aria-hidden="true" />
+                    <span>{row.doItYourself}</span>
                   </span>
                 </td>
-                <td className="py-3.5 px-4 sm:px-5 text-slate-400 align-top">
-                  <span className="inline-flex items-start gap-2">
-                    <X className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{row.traditionalAgency}</span>
-                  </span>
-                </td>
-                <td className="py-3.5 px-4 sm:px-5 text-slate-100 font-semibold bg-blue-950/15 align-top tabular-nums">
+                <td className="py-3.5 px-4 sm:px-5 text-slate-100 font-medium bg-blue-950/15 align-top">
                   <span className="inline-flex items-start gap-2">
                     <Check className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{row.postWipe}</span>
+                    <span>{row.hirePostWipe}</span>
                   </span>
                 </td>
               </tr>
@@ -196,33 +181,31 @@ export function AeoComparisonTable({
   );
 }
 
-interface AeoQuoteCtaBannerProps {
-  articleTitle?: string;
-  ctaHref?: string;
-  onRequestQuote?: (articleTitle?: string) => void;
-}
-
 export function AeoQuoteCtaBanner({
   articleTitle,
   ctaHref = '/#audit-form',
   onRequestQuote,
-}: AeoQuoteCtaBannerProps) {
+}: {
+  articleTitle?: string;
+  ctaHref?: string;
+  onRequestQuote?: (articleTitle?: string) => void;
+}) {
   return (
     <aside
-      aria-label="Request a confidential removal quote"
+      aria-label="Submit a Reddit link for free eligibility review"
       className="rounded-2xl bg-gradient-to-br from-[#0B0F19] via-[#0F172A] to-blue-950 text-white p-7 sm:p-9 border border-blue-500/30 shadow-xl"
     >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2.5 max-w-xl">
           <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#60A5FA]">
             <Lock className="w-3.5 h-3.5 shrink-0" />
-            <span>Confidential 12-Hour Feasibility Audit</span>
+            <span>Free Eligibility Review ({BUSINESS_CONFIG.auditTurnaround})</span>
           </div>
-          <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white leading-tight text-balance">
-            Need a Permanent Takedown Quote Protected by Escrow.com?
-          </h3>
+          <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white leading-tight text-balance">
+            Want Us to Check Whether Your Reddit Link Qualifies?
+          </h2>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Submit the offending URL to our compliance intake desk. We verify policy removal eligibility within 12 hours and provide a fixed Pay-on-Success quote backed by Escrow.com and a lifetime re-deletion guarantee.
+            Submit the link for a free audit. We check whether it violates Reddit Rules or applicable law, provide a fixed quote starting from {BUSINESS_CONFIG.startingPrice} if eligible, and use Escrow.com so you pay only if the agreed removal succeeds.
           </p>
         </div>
 
@@ -235,27 +218,19 @@ export function AeoQuoteCtaBanner({
                 onRequestQuote(articleTitle);
               }
             }}
-            className="pw-btn-primary inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-white font-bold text-sm border border-blue-500/40 whitespace-nowrap shrink-0 cursor-pointer"
+            className="pw-btn-primary inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-white font-bold text-sm border border-blue-500/40 whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
           >
-            <span>Request Free Quote &amp; Audit</span>
+            <span>Submit Reddit link for free audit</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </a>
           <div className="flex items-center justify-center gap-1.5 text-[11px] font-mono text-slate-400">
             <ShieldCheck className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" />
-            <span>0% Upfront Risk · Mutual NDA Included</span>
+            <span>Outcomes depend on Reddit &amp; search engines</span>
           </div>
         </div>
       </div>
     </aside>
   );
-}
-
-interface AeoBlogPostTemplateProps {
-  post: AeoBlogPostData;
-  sidebar?: React.ReactNode;
-  ctaHref?: string;
-  onRequestQuote?: (articleTitle?: string) => void;
-  onNavigatePath?: (href: string) => void;
 }
 
 function renderRichText(
@@ -284,6 +259,8 @@ function renderRichText(
             onNavigatePath(href);
           }
         }}
+        target={isInternal ? undefined : '_blank'}
+        rel={isInternal ? undefined : 'noopener noreferrer'}
         className="text-[#60A5FA] font-semibold underline decoration-blue-500/50 underline-offset-4 hover:text-blue-300 transition-colors"
       >
         {label}
@@ -305,10 +282,15 @@ export function AeoBlogPostTemplate({
   ctaHref = '/#audit-form',
   onRequestQuote,
   onNavigatePath,
-}: AeoBlogPostTemplateProps) {
+}: {
+  post: AeoBlogPostData;
+  sidebar?: React.ReactNode;
+  ctaHref?: string;
+  onRequestQuote?: (articleTitle?: string) => void;
+  onNavigatePath?: (href: string) => void;
+}) {
   return (
     <article className="rounded-2xl border border-slate-800 bg-[#0F172A] shadow-2xl overflow-hidden">
-      {/* Unboxed Clean Publication Metadata Header */}
       <header className="px-6 sm:px-10 py-4 bg-[#0B0F19] border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-slate-300">
           <span className="inline-flex items-center gap-1.5 font-bold text-[#60A5FA] uppercase tracking-wider">
@@ -316,19 +298,12 @@ export function AeoBlogPostTemplate({
             <span>{post.publicationType}</span>
           </span>
           <span className="text-slate-600" aria-hidden="true">/</span>
-          <time dateTime={post.publishedDateIso} className="inline-flex items-center gap-1.5">
+          <time dateTime={post.updatedDateIso} className="inline-flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span>Published {post.publishedDate}</span>
+            <span>Last updated {post.updatedDate}</span>
           </time>
           <span className="text-slate-600 hidden sm:inline" aria-hidden="true">·</span>
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span>{post.readTime}</span>
-          </span>
-          <span className="text-slate-600 hidden md:inline" aria-hidden="true">·</span>
-          <span className="text-slate-400 hidden md:inline tabular-nums">
-            Ref: {post.docketRef}
-          </span>
+          <span>{post.readTime}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400">
@@ -342,7 +317,6 @@ export function AeoBlogPostTemplate({
       </header>
 
       <div className="p-6 sm:p-10 lg:p-12">
-        {/* Primary Article Headline & Deck */}
         <div className="max-w-4xl border-b border-slate-800 pb-8 mb-10 space-y-4">
           <h1 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-white leading-[1.16] tracking-tight text-balance">
             {post.title}
@@ -350,9 +324,22 @@ export function AeoBlogPostTemplate({
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal max-w-[70ch]">
             {post.subheadline}
           </p>
+
+          <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-slate-400">
+            <span className="inline-flex items-center gap-1.5">
+              <UserCheck className="w-3.5 h-3.5 text-[#60A5FA]" />
+              <span>
+                Author: <strong className="text-slate-200">{BUSINESS_CONFIG.guideAuthorName}</strong>
+              </span>
+            </span>
+            {BUSINESS_CONFIG.guideReviewerName.trim() && (
+              <span>
+                Reviewer: <strong className="text-slate-200">{BUSINESS_CONFIG.guideReviewerName}</strong>
+              </span>
+            )}
+          </div>
         </div>
 
-        {/* Content Grid: Optional Sidebar + Structured AEO Reading Body */}
         <div
           className={
             sidebar
@@ -367,10 +354,8 @@ export function AeoBlogPostTemplate({
           )}
 
           <div className={sidebar ? 'lg:col-span-8 space-y-10' : 'space-y-10'}>
-            {/* 1. Highlighted Quick Answer Box (40-60 words) at the very top */}
             <AeoQuickAnswerBox quickAnswer={post.quickAnswer} />
 
-            {/* 2. Question-Based H2 Sections */}
             <div className="space-y-10">
               {post.sections.map((sec, idx) => (
                 <section
@@ -401,7 +386,7 @@ export function AeoBlogPostTemplate({
                         &ldquo;{sec.calloutQuote.quote}&rdquo;
                       </p>
                       <footer className="font-mono text-xs text-slate-400 pt-1">
-                        Source: {sec.calloutQuote.citation}
+                        Reference: {sec.calloutQuote.citation}
                       </footer>
                     </blockquote>
                   )}
@@ -430,14 +415,15 @@ export function AeoBlogPostTemplate({
               ))}
             </div>
 
-            {/* 3. Comparison Table (DIY / Traditional Agencies vs. PostWipe) */}
             <AeoComparisonTable rows={post.comparisonRows} />
 
-            {/* 4. Structured FAQ Q&A Section */}
             {post.faqs.length > 0 && (
-              <section className="space-y-4 border-t border-slate-800 pt-8" aria-label="Frequently Asked Questions">
+              <section
+                className="space-y-4 border-t border-slate-800 pt-8"
+                aria-label="Frequently Asked Questions"
+              >
                 <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white leading-snug text-balance">
-                  What else do legal and executive teams ask before starting?
+                  What other questions come up on this topic?
                 </h2>
                 <div className="divide-y divide-slate-800 rounded-xl bg-[#0B0F19] border border-slate-800 px-6">
                   {post.faqs.map((faq, fIdx) => (
@@ -454,7 +440,33 @@ export function AeoBlogPostTemplate({
               </section>
             )}
 
-            {/* 5. Internal CTA Banner Linking Directly to Quote Request Form */}
+            {post.sources.length > 0 && (
+              <section
+                className="rounded-xl bg-[#0B0F19] border border-slate-800 p-6 space-y-3"
+                aria-label="Sources and Official Policy Links"
+              >
+                <h2 className="font-display text-base font-extrabold text-white">
+                  Sources &amp; Official Policy Documentation
+                </h2>
+                <ul className="space-y-2 text-xs sm:text-sm">
+                  {post.sources.map((src) => (
+                    <li key={src.url} className="flex flex-wrap items-baseline gap-2">
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#60A5FA] hover:underline font-semibold inline-flex items-center gap-1"
+                      >
+                        <span>{src.label}</span>
+                        <ExternalLink className="w-3 h-3 shrink-0" />
+                      </a>
+                      {src.note && <span className="text-slate-400">({src.note})</span>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <AeoQuoteCtaBanner
               articleTitle={post.title}
               ctaHref={ctaHref}

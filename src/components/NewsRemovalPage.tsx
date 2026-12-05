@@ -16,6 +16,7 @@ import {
   Mail,
 } from 'lucide-react';
 import { buildDirectEmailUrl } from '../services/formSubmission';
+import { BUSINESS_CONFIG } from '../config/business';
 import {
   buildWhatsAppUrl,
   WEB3FORMS_ACCESS_KEY,
@@ -43,13 +44,13 @@ export function NewsRemovalPage({
 
   const handleNewsAuditSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newsName.trim() || !newsEmail.trim() || !newsArticleUrl.trim()) return;
+    if (!newsEmail.trim() || !newsArticleUrl.trim()) return;
 
     setIsNewsSubmitting(true);
     setNewsError('');
 
     const generatedCaseId = `PW-NEWS-${Math.floor(100000 + Math.random() * 900000)}`;
-    const cleanName = newsName.trim();
+    const cleanName = newsName.trim() || 'Not provided';
     const cleanEmail = newsEmail.trim();
     const cleanUrl = newsArticleUrl.trim();
     const cleanKeywords = newsKeywords.trim();
@@ -64,10 +65,10 @@ export function NewsRemovalPage({
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `New PostWipe News & Media Removal Audit (${generatedCaseId}) - ${cleanName}`,
+          subject: `New PostWipe News Article Audit (${generatedCaseId}) - ${cleanName}`,
           from_name: 'PostWipe News Desk',
           case_reference: generatedCaseId,
-          service_type: 'News & Media Article Removal',
+          service_type: 'News & Media Article Removal Support',
           name: cleanName,
           email: cleanEmail,
           article_url_to_audit: cleanUrl,
@@ -93,7 +94,7 @@ export function NewsRemovalPage({
       } else {
         setNewsError(
           data.message ||
-            'Submission was not accepted by Web3Forms. Please check your access key or use WhatsApp.'
+            'Submission was not accepted by Web3Forms. Please check your details or use WhatsApp.'
         );
       }
     } catch (err: unknown) {
@@ -109,33 +110,25 @@ export function NewsRemovalPage({
 
   return (
     <main className="flex-1 bg-[#090D16] text-[#F8FAFC]">
-      {/* 1. HERO SECTION: HEADLINE, SUBHEADLINE & MEDIA DE-INDEXING CONSOLE */}
-      <section className="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden bg-gradient-to-b from-[#090D16] via-[#0B0F19] to-[#090D16] pw-grid-bg border-b border-slate-800">
-        <div
-          className="pointer-events-none absolute -top-28 right-1/4 w-[560px] h-[560px] rounded-full bg-blue-600/10 blur-3xl"
-          aria-hidden="true"
-        />
-
+      {/* Hero Section */}
+      <section className="relative pt-12 pb-20 lg:pt-20 lg:pb-24 overflow-hidden bg-gradient-to-b from-[#090D16] via-[#0B0F19] to-[#090D16] pw-grid-bg border-b border-slate-800">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <div className="mb-6">
-                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-950/70 border border-blue-500/30 text-blue-300 text-xs font-bold tracking-wide uppercase shadow-2xs">
-                  <Globe className="w-4 h-4 text-[#60A5FA] shrink-0" />
-                  <span>News &amp; Media Article Removal • Legal &amp; Publisher Escalation</span>
-                </div>
+              <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#60A5FA] mb-4">
+                News &amp; Media Article Removal Support
               </div>
 
-              <h1 className="font-display text-[36px] sm:text-[48px] lg:text-[54px] font-extrabold text-white tracking-tight leading-[1.06] mb-6">
-                Complete Removal of Damaging <span className="pw-hl">News Articles</span> &amp; Online Media Publications.
+              <h1 className="font-display text-[36px] sm:text-[48px] lg:text-[52px] font-extrabold text-white tracking-tight leading-[1.06] mb-6">
+                Targeted Removal Support for Eligible <span className="pw-hl">News Articles</span> &amp; Press Pages.
               </h1>
 
               <div className="space-y-3.5 text-[16px] sm:text-[17.5px] text-slate-300 leading-relaxed max-w-2xl mb-8">
                 <p>
-                  We handle direct <strong className="text-white font-semibold">publisher outreach, legal and editorial compliance pathways, and complete Google de-indexing</strong> to permanently eliminate defamatory press, outdated news coverage, and digital media articles at the source.
+                  We assist with <strong className="text-white font-semibold">publisher outreach, editorial and privacy requests, and Google Outdated Content Removal submissions</strong> when online articles contain inaccurate facts, private personal information, or legal violations.
                 </p>
                 <p>
-                  Every case is backed by <strong className="text-white font-semibold">100% Escrow.com protection</strong>, our <strong className="text-white font-semibold">Free-Fix Guarantee</strong>, and strict <span className="underline decoration-[#2563EB] decoration-2 underline-offset-4 font-semibold text-white">NDA confidentiality</span> with zero secondary media exposure.
+                  Pay-on-success pricing via <strong className="text-white font-semibold">Escrow.com</strong>: no upfront service fee paid directly to PostWipe; outcomes depend on publishers and search engines and are not guaranteed.
                 </p>
               </div>
 
@@ -143,19 +136,19 @@ export function NewsRemovalPage({
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3.5">
                   <a
                     href="#news-audit-form"
-                    className="pw-btn-primary inline-flex items-center justify-center gap-3 text-white font-extrabold text-[15.5px] px-7 py-4 rounded-xl border border-blue-500/40 cursor-pointer shrink-0"
+                    className="pw-btn-primary inline-flex items-center justify-center gap-3 text-white font-extrabold text-[15.5px] px-7 py-4 rounded-xl border border-blue-500/40 cursor-pointer shrink-0 min-h-[44px]"
                   >
-                    <span>Request Link Audit &amp; Quote</span>
+                    <span>Submit article link for free audit</span>
                     <ArrowRight className="w-5 h-5 stroke-[2.5]" />
                   </a>
 
                   <button
                     type="button"
                     onClick={onScheduleCall}
-                    className="inline-flex items-center justify-center gap-2.5 bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-[15px] px-6 py-4 rounded-xl border border-slate-700 hover:border-blue-400 shadow-xs transition-all cursor-pointer shrink-0"
+                    className="inline-flex items-center justify-center gap-2.5 bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-[15px] px-6 py-4 rounded-xl border border-slate-700 hover:border-blue-400 shadow-xs transition-all cursor-pointer shrink-0 min-h-[44px]"
                   >
                     <Video className="w-5 h-5 text-[#60A5FA]" />
-                    <span>Schedule a Call (Google Meet)</span>
+                    <span>Schedule a Call</span>
                   </button>
                 </div>
 
@@ -164,16 +157,11 @@ export function NewsRemovalPage({
                     <Lock className="w-5 h-5 text-[#60A5FA]" />
                   </div>
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-display font-extrabold text-[15px] text-white">
-                        100% Escrow Protected
-                      </span>
-                      <span className="text-[11px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-blue-950/80 border border-blue-500/40 text-blue-300">
-                        Escrow.com
-                      </span>
+                    <div className="font-display font-extrabold text-[15px] text-white">
+                      Escrow.com Pay-on-Success
                     </div>
                     <p className="text-xs text-slate-400 font-medium mt-0.5">
-                      Payment released only after verified source removal &amp; Google de-indexing
+                      Deposit held in Escrow.com until agreed removal or de-indexing is verified (Escrow terms apply)
                     </p>
                   </div>
                 </div>
@@ -185,9 +173,9 @@ export function NewsRemovalPage({
                     <Lock className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[13px] font-bold text-white">100% Escrow Protected</div>
+                    <div className="text-[13px] font-bold text-white">Escrow.com Terms</div>
                     <p className="text-[11.5px] text-slate-400 leading-snug mt-0.5">
-                      Funds held in third-party escrow until verified removal.
+                      Funds release only if agreed delivery is verified.
                     </p>
                   </div>
                 </div>
@@ -197,9 +185,9 @@ export function NewsRemovalPage({
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[13px] font-bold text-white">Free-Fix Guarantee</div>
+                    <div className="text-[13px] font-bold text-white">Ethics Screening</div>
                     <p className="text-[11.5px] text-slate-400 leading-snug mt-0.5">
-                      Ongoing monitoring &amp; automatic remediation if content resurfaces.
+                      We decline requests targeting accurate journalism or fair criticism.
                     </p>
                   </div>
                 </div>
@@ -209,9 +197,9 @@ export function NewsRemovalPage({
                     <EyeOff className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[13px] font-bold text-white">Complete Confidentiality</div>
+                    <div className="text-[13px] font-bold text-white">Confidential Intake</div>
                     <p className="text-[11.5px] text-slate-400 leading-snug mt-0.5">
-                      Zero publicity or media exposure under strict NDA.
+                      Handled privately; mutual NDA available on request.
                     </p>
                   </div>
                 </div>
@@ -221,10 +209,12 @@ export function NewsRemovalPage({
             <div className="lg:col-span-5">
               <div className="bg-[#0F172A] text-white rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
                 <div className="px-5 py-3.5 bg-[#0B0F19] text-white border-b border-slate-800 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#3B82F6] animate-pulse" />
-                    <span className="font-mono text-[11px] text-slate-200 font-semibold tracking-wide">
-                      MEDIA VERIFICATION DASHBOARD
+                  <div>
+                    <span className="font-mono text-[11px] text-[#60A5FA] font-semibold tracking-wide block">
+                      ILLUSTRATIVE WORKFLOW VIEW
+                    </span>
+                    <span className="text-[11px] text-slate-400">
+                      Illustrative example (not a real client)
                     </span>
                   </div>
 
@@ -232,7 +222,7 @@ export function NewsRemovalPage({
                     <button
                       type="button"
                       onClick={() => setNewsPreviewMode('before')}
-                      className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                      className={`px-2.5 py-1.5 rounded-md transition-all cursor-pointer ${
                         newsPreviewMode === 'before'
                           ? 'bg-rose-500/20 text-rose-300 font-bold border border-rose-400/30'
                           : 'text-slate-400 hover:text-white'
@@ -243,45 +233,14 @@ export function NewsRemovalPage({
                     <button
                       type="button"
                       onClick={() => setNewsPreviewMode('after')}
-                      className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                      className={`px-2.5 py-1.5 rounded-md transition-all cursor-pointer ${
                         newsPreviewMode === 'after'
                           ? 'bg-[#2563EB] text-white font-bold shadow-xs'
                           : 'text-slate-400 hover:text-white'
                       }`}
                     >
-                      After Removal
+                      Target State
                     </button>
-                  </div>
-                </div>
-
-                <div className="px-5 py-3 bg-[#0B0F19]/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono text-[10.5px] font-bold border transition-all ${
-                        newsPreviewMode === 'after'
-                          ? 'bg-blue-950/80 text-blue-300 border-blue-500/40'
-                          : 'bg-rose-950/70 text-rose-300 border-rose-800/60'
-                      }`}
-                    >
-                      <CheckCircle2 className="w-3 h-3 shrink-0" />
-                      <span>{newsPreviewMode === 'after' ? 'De-Indexed' : 'Page 1 News'}</span>
-                    </span>
-
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono text-[10.5px] font-bold border transition-all ${
-                        newsPreviewMode === 'after'
-                          ? 'bg-blue-950/80 text-blue-300 border-blue-500/40'
-                          : 'bg-amber-950/70 text-amber-300 border-amber-800/60'
-                      }`}
-                    >
-                      <Sparkles className="w-3 h-3 shrink-0" />
-                      <span>{newsPreviewMode === 'after' ? 'Cache Purged' : 'Syndicated'}</span>
-                    </span>
-
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-950/60 text-blue-300 font-mono text-[10.5px] font-bold border border-blue-500/30">
-                      <Lock className="w-3 h-3 text-[#60A5FA] shrink-0" />
-                      <span>Escrow Protected</span>
-                    </span>
                   </div>
                 </div>
 
@@ -295,108 +254,71 @@ export function NewsRemovalPage({
                   >
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       <span className="font-mono text-[11px] text-slate-400 truncate">
-                        digitalpressdaily.com/business/executive-inquiry-report...
+                        example-publisher.com/outdated-notice...
                       </span>
-                      {newsPreviewMode === 'after' ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#2563EB] text-white font-mono text-[10px] font-bold shrink-0">
-                          UNPUBLISHED &amp; DELETED
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800/60 font-mono text-[10px] font-bold shrink-0">
-                          PAGE 1 GOOGLE NEWS
-                        </span>
-                      )}
+                      <span
+                        className={`inline-flex items-center px-2 py-0.5 rounded font-mono text-[10px] font-bold shrink-0 ${
+                          newsPreviewMode === 'after'
+                            ? 'bg-[#2563EB] text-white'
+                            : 'bg-rose-950 text-rose-300 border border-rose-800/60'
+                        }`}
+                      >
+                        {newsPreviewMode === 'after' ? 'UPDATED / REMOVED' : 'LIVE ARTICLE'}
+                      </span>
                     </div>
 
                     {newsPreviewMode === 'after' ? (
                       <div className="space-y-2.5">
-                        <p className="text-sm font-semibold text-slate-500 line-through">
-                          Investigation into Former Biotech Executive Raises Governance Questions
+                        <p className="text-sm font-semibold text-slate-400 line-through">
+                          Example Sample Headline: Outdated Dispute Coverage
                         </p>
                         <div className="flex items-center gap-2 text-xs text-blue-300 font-mono bg-blue-950/70 border border-blue-500/30 rounded-lg px-3 py-2">
                           <CheckCircle2 className="w-4 h-4 shrink-0 text-[#60A5FA]" />
-                          <span>[Article permanently removed via publisher legal compliance]</span>
+                          <span>Illustrative status: URL removed or de-indexed by publisher</span>
                         </div>
                       </div>
                     ) : (
                       <div className="space-y-2">
                         <p className="text-sm font-semibold text-white">
-                          Investigation into Former Biotech Executive Raises Governance Questions
+                          Example Sample Headline: Outdated Dispute Coverage
                         </p>
-                        <p className="text-xs text-rose-400">
-                          Indexed in Google Search, Google News &amp; AI summaries for executive name search
+                        <p className="text-xs text-rose-300">
+                          Visible in search results for brand/person queries prior to publisher action
                         </p>
                       </div>
                     )}
                   </div>
 
-                  <div className="rounded-xl bg-[#0B0F19] border border-slate-800 p-4">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-3 flex items-center justify-between">
-                      <span>Publisher &amp; Search De-Indexing Status</span>
-                      <span className="text-[#60A5FA] font-bold">
-                        {newsPreviewMode === 'after' ? 'VERIFIED CLEAN' : 'ACTIVE EXPOSURE'}
+                  <div className="rounded-xl bg-[#0B0F19] border border-slate-800 p-4 space-y-2.5 text-xs">
+                    <div className="flex items-center justify-between py-1.5 border-b border-slate-800">
+                      <span className="text-slate-300 font-medium flex items-center gap-2">
+                        <Scale className="w-3.5 h-3.5 text-[#60A5FA]" />
+                        Publisher Action
+                      </span>
+                      <span className="font-mono text-[11px] text-[#60A5FA] font-bold">
+                        {newsPreviewMode === 'after' ? 'Removed / Noindex' : 'Live Page'}
                       </span>
                     </div>
 
-                    <div className="space-y-2.5 text-xs">
-                      <div className="flex items-center justify-between py-1.5 border-b border-slate-800">
-                        <span className="text-slate-300 font-medium flex items-center gap-2">
-                          <Scale className="w-3.5 h-3.5 text-[#60A5FA]" />
-                          Publisher Source URL
-                        </span>
-                        {newsPreviewMode === 'after' ? (
-                          <span className="font-mono text-[11px] text-[#60A5FA] font-bold">
-                            Removed at Source
-                          </span>
-                        ) : (
-                          <span className="font-mono text-[11px] text-rose-400 font-bold">
-                            Live Publication
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center justify-between py-1.5 border-b border-slate-800">
-                        <span className="text-slate-300 font-medium flex items-center gap-2">
-                          <Globe className="w-3.5 h-3.5 text-[#60A5FA]" />
-                          Google Search &amp; News Cache
-                        </span>
-                        {newsPreviewMode === 'after' ? (
-                          <span className="font-mono text-[11px] text-[#60A5FA] font-bold">
-                            De-Indexed &amp; Cache Purged
-                          </span>
-                        ) : (
-                          <span className="font-mono text-[11px] text-rose-400 font-bold">
-                            Ranking for Target Keywords
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center justify-between pt-1">
-                        <span className="text-slate-300 font-medium flex items-center gap-2">
-                          <Lock className="w-3.5 h-3.5 text-[#60A5FA]" />
-                          Escrow.com Protection
-                        </span>
-                        {newsPreviewMode === 'after' ? (
-                          <span className="font-mono text-[11px] bg-blue-950/80 text-blue-300 px-2 py-0.5 rounded border border-blue-500/40 font-bold">
-                            ESCROW PROTECTED • RELEASED
-                          </span>
-                        ) : (
-                          <span className="font-mono text-[11px] bg-amber-950/80 text-amber-300 px-2 py-0.5 rounded border border-amber-800/60 font-bold">
-                            ESCROW PROTECTED • LOCKED
-                          </span>
-                        )}
-                      </div>
+                    <div className="flex items-center justify-between py-1.5 border-b border-slate-800">
+                      <span className="text-slate-300 font-medium flex items-center gap-2">
+                        <Globe className="w-3.5 h-3.5 text-[#60A5FA]" />
+                        Google Search Follow-Up
+                      </span>
+                      <span className="font-mono text-[11px] text-slate-300 font-semibold">
+                        {newsPreviewMode === 'after' ? 'Refresh Requested' : 'Indexed'}
+                      </span>
                     </div>
-                  </div>
 
-                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-1">
-                    <span className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#3B82F6]" />
-                      Free-Fix Guarantee Included
-                    </span>
-                    <a href="#news-audit-form" className="text-[#60A5FA] hover:underline font-bold">
-                      Audit Article URL →
-                    </a>
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-slate-300 font-medium flex items-center gap-2">
+                        <Lock className="w-3.5 h-3.5 text-[#60A5FA]" />
+                        Escrow.com Status
+                      </span>
+                      <span className="font-mono text-[11px] text-blue-300 font-semibold">
+                        {newsPreviewMode === 'after' ? 'Released After Check' : 'Held During Review'}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -405,231 +327,156 @@ export function NewsRemovalPage({
         </div>
       </section>
 
-      {/* 2. PROCESS BREAKDOWN SECTION */}
-      <section id="news-process" className="py-24 bg-[#0B0F19] border-b border-slate-800">
+      {/* Process Section */}
+      <section id="news-process" className="py-20 bg-[#0B0F19] border-b border-slate-800">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-14">
             <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#60A5FA] mb-3">
               01. PROCESS BREAKDOWN
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mb-4">
-              How We Remove News Articles &amp; Clear Search Indices
+              How Publisher &amp; Search Refresh Requests Work
             </h2>
             <p className="text-slate-300 text-[16.5px] leading-relaxed">
-              Every media removal engagement follows a structured three-stage protocol combining editorial compliance, legal takedown filings, and search engine cache clearing.
+              Every media inquiry starts with an eligibility review. Publishers and search engines make their own independent decisions, so outcomes depend on policy or legal merit.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="pw-card bg-[#0F172A] rounded-2xl p-8 border border-slate-800 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="w-12 h-12 rounded-xl bg-[#2563EB] text-white font-mono text-base font-extrabold flex items-center justify-center shadow-sm shadow-blue-600/30">
-                    01
-                  </span>
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-950/80 border border-blue-500/40 px-3 py-1 rounded-full">
-                    Step 1
-                  </span>
-                </div>
+                <div className="font-mono text-xs font-bold text-[#60A5FA] mb-4">STEP 01</div>
                 <h3 className="font-display text-xl font-extrabold text-white mb-3">
-                  Case Evaluation &amp; Scope Mapping
+                  Eligibility &amp; Publisher Review
                 </h3>
                 <p className="text-slate-300 text-sm leading-relaxed">
-                  We audit the target publication, editorial standards, syndication network, and search indexing status to determine the most viable editorial, privacy, or legal removal pathway before any outreach begins.
+                  We inspect the publication URL, editorial correction policies, privacy grounds, and indexing status to see if a factual, legal, or privacy pathway applies.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-800 font-mono text-[11px] font-bold text-slate-400 uppercase">
-                Deliverable: Feasibility &amp; Scope Assessment
+                Free check ({BUSINESS_CONFIG.auditTurnaround})
               </div>
             </div>
 
             <div className="pw-card bg-[#0F172A] rounded-2xl p-8 border border-slate-800 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="w-12 h-12 rounded-xl bg-[#2563EB] text-white font-mono text-base font-extrabold flex items-center justify-center shadow-sm shadow-blue-600/30">
-                    02
-                  </span>
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-950/80 border border-blue-500/40 px-3 py-1 rounded-full">
-                    Step 2
-                  </span>
-                </div>
+                <div className="font-mono text-xs font-bold text-[#60A5FA] mb-4">STEP 02</div>
                 <h3 className="font-display text-xl font-extrabold text-white mb-3">
-                  Source Removal &amp; Legal / Privacy Takedowns
+                  Formal Publisher or Legal Submission
                 </h3>
                 <p className="text-slate-300 text-sm leading-relaxed">
-                  Our team executes direct publisher representation and submits formal editorial standards reviews, defamation notices, copyright claims, and privacy compliance filings to unpublish or delete the article at the source.
+                  For eligible cases funded in Escrow.com, we submit documented correction, retraction, privacy, or legal notices through the publisher&apos;s official editorial or legal channels.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-800 font-mono text-[11px] font-bold text-slate-400 uppercase">
-                Deliverable: Source Article Deletion
+                No upfront fee to PostWipe
               </div>
             </div>
 
             <div className="pw-card bg-[#0F172A] rounded-2xl p-8 border border-slate-800 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="w-12 h-12 rounded-xl bg-[#2563EB] text-white font-mono text-base font-extrabold flex items-center justify-center shadow-sm shadow-blue-600/30">
-                    03
-                  </span>
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-950/80 border border-blue-500/40 px-3 py-1 rounded-full">
-                    Step 3
-                  </span>
-                </div>
+                <div className="font-mono text-xs font-bold text-[#60A5FA] mb-4">STEP 03</div>
                 <h3 className="font-display text-xl font-extrabold text-white mb-3">
-                  Google Search Engine De-indexing &amp; Cache Clearing
+                  Verification &amp; Search Refresh Request
                 </h3>
                 <p className="text-slate-300 text-sm leading-relaxed">
-                  Once the source publication removes or retracts the article, we file expedited search engine de-indexing and cache-clearing requests across Google, Bing, and AI search indices so residual snippets are completely wiped.
+                  If the publisher removes or noindexes the article, we submit Google Outdated Content Removal requests. Search and AI snippet updates depend on third-party recrawling.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-800 font-mono text-[11px] font-bold text-slate-400 uppercase">
-                Deliverable: Complete SERP &amp; Cache Purge
+                Paid on verified result
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. KEY FEATURES & RISK-FREE MODEL SECTION */}
-      <section id="news-features" className="py-24 bg-[#090D16] border-b border-slate-800">
+      {/* Key Principles */}
+      <section id="news-features" className="py-20 bg-[#090D16] border-b border-slate-800">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-14">
+          <div className="max-w-3xl mb-12">
             <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#60A5FA] mb-3">
-              02. KEY FEATURES &amp; RISK-FREE MODEL
+              02. COMMERCIAL &amp; ETHICAL TERMS
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mb-4">
-              Built on Verified Results, Escrow Security &amp; Strict Discretion
+              Built Around Escrow.com &amp; Clear Scope Limits
             </h2>
-            <p className="text-slate-300 text-[16.5px] leading-relaxed">
-              We eliminate the financial and reputational risk of traditional PR retainers with performance-locked escrow protection and ongoing post-removal monitoring.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="pw-card bg-[#0F172A] rounded-2xl p-8 border border-slate-800 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-blue-950/60 border border-blue-500/30 text-[#60A5FA] flex items-center justify-center mb-5">
-                  <Lock className="w-6 h-6" />
-                </div>
-                <h3 className="font-display text-xl font-extrabold text-white mb-3">
-                  100% Escrow Protected
-                </h3>
-                <p className="text-slate-300 text-sm leading-relaxed">
-                  Payment is held by a third-party escrow service and released only after successful removal and verification. If we do not remove the target article within the agreed scope, your deposit is refunded in full.
-                </p>
+            <div className="pw-card bg-[#0F172A] rounded-2xl p-8 border border-slate-800">
+              <div className="w-11 h-11 rounded-xl bg-blue-950/60 border border-blue-500/30 text-[#60A5FA] flex items-center justify-center mb-5">
+                <Lock className="w-5 h-5" />
               </div>
-              <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between font-mono text-xs font-bold text-[#60A5FA]">
-                <span>ESCROW.COM VERIFIED</span>
-                <CheckCircle2 className="w-4 h-4" />
-              </div>
+              <h3 className="font-display text-xl font-extrabold text-white mb-3">
+                Escrow.com Settlement
+              </h3>
+              <p className="text-slate-300 text-sm leading-relaxed">
+                Deposits stay in neutral Escrow.com custody during the agreed timeline. If the agreed target is not removed or de-indexed as written, Escrow.com returns the deposit per its terms.
+              </p>
             </div>
 
-            <div className="pw-card bg-[#0F172A] rounded-2xl p-8 border border-slate-800 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-blue-950/60 border border-blue-500/30 text-[#60A5FA] flex items-center justify-center mb-5">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <h3 className="font-display text-xl font-extrabold text-white mb-3">
-                  Free-Fix Guarantee
-                </h3>
-                <p className="text-slate-300 text-sm leading-relaxed">
-                  Post-removal monitoring with automatic remediation if the content resurfaces. Our system tracks search indices and syndicated mirrors to ensure deleted articles stay permanently offline.
-                </p>
+            <div className="pw-card bg-[#0F172A] rounded-2xl p-8 border border-slate-800">
+              <div className="w-11 h-11 rounded-xl bg-blue-950/60 border border-blue-500/30 text-[#60A5FA] flex items-center justify-center mb-5">
+                <Sparkles className="w-5 h-5" />
               </div>
-              <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between font-mono text-xs font-bold text-[#60A5FA]">
-                <span>AUTOMATIC REMEDIATION</span>
-                <CheckCircle2 className="w-4 h-4" />
-              </div>
+              <h3 className="font-display text-xl font-extrabold text-white mb-3">
+                Realistic Search Expectations
+              </h3>
+              <p className="text-slate-300 text-sm leading-relaxed">
+                Once a source article is removed or tagged noindex, we file Google Outdated Content requests. Exact search engine and AI answer timing is not guaranteed.
+              </p>
             </div>
 
-            <div className="pw-card bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-blue-950 text-white rounded-2xl p-8 border border-blue-500/30 shadow-md flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/15 text-white flex items-center justify-center mb-5">
-                  <EyeOff className="w-6 h-6" />
-                </div>
-                <h3 className="font-display text-xl font-extrabold text-white mb-3">
-                  Complete Confidentiality
-                </h3>
-                <p className="text-blue-100 text-sm leading-relaxed">
-                  High privacy standards without publicity or media exposure. Every case is handled under strict mutual NDA through private legal and editorial channels.
-                </p>
+            <div className="pw-card bg-[#0F172A] rounded-2xl p-8 border border-slate-800">
+              <div className="w-11 h-11 rounded-xl bg-blue-950/60 border border-blue-500/30 text-[#60A5FA] flex items-center justify-center mb-5">
+                <EyeOff className="w-5 h-5" />
               </div>
-              <div className="mt-6 pt-4 border-t border-white/15 flex items-center justify-between font-mono text-xs font-bold text-blue-200">
-                <span>ZERO MEDIA EXPOSURE</span>
-                <CheckCircle2 className="w-4 h-4 text-white" />
-              </div>
+              <h3 className="font-display text-xl font-extrabold text-white mb-3">
+                Confidential Handling
+              </h3>
+              <p className="text-slate-300 text-sm leading-relaxed">
+                Submitted links and client details are kept confidential within our review desk, and a mutual NDA is available upon request prior to formal filing.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. FORM / CTA COMPONENT SECTION */}
+      {/* Intake Form Section */}
       <section id="news-audit-form" className="py-24 bg-[#0B0F19] border-b border-slate-800">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-6">
               <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#60A5FA]">
-                03. CONFIDENTIAL LINK AUDIT
+                03. FREE ARTICLE AUDIT
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-                Submit Your Article URL for a Feasibility Audit &amp; Quote
+                Submit an Article URL for a Free Eligibility Check
               </h2>
               <p className="text-slate-300 text-[16px] leading-relaxed">
-                Provide the publication URL and target search keywords below. Our media compliance team will evaluate the publisher, map the removal pathway, and deliver a fixed-fee Escrow quote within 12 hours.
+                Share the article URL and explain what is factually inaccurate or unlawful. Our team reviews eligibility ({BUSINESS_CONFIG.auditTurnaround}) and sends a written quote if the case qualifies.
               </p>
 
-              <div className="space-y-4 pt-2">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-8 h-8 rounded-lg bg-blue-950/60 border border-blue-500/30 text-[#60A5FA] flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-white">Direct Publisher &amp; Legal Assessment</div>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      We verify editorial jurisdiction, syndication copies, and de-indexing eligibility before quoting.
-                    </p>
-                  </div>
+              <div className="space-y-3 text-xs sm:text-sm text-slate-300">
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
+                  <span>No upfront payment required to evaluate the article link.</span>
                 </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="w-8 h-8 rounded-lg bg-blue-950/60 border border-blue-500/30 text-[#60A5FA] flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-white">100% Escrow.com Protection</div>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Zero upfront agency retainers. Funds remain locked in escrow until verified article removal.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="w-8 h-8 rounded-lg bg-blue-950/60 border border-blue-500/30 text-[#60A5FA] flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-white">Strict NDA Confidentiality</div>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Your identity, brand, and submitted URLs are never shared outside our compliance team.
-                    </p>
-                  </div>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
+                  <span>We decline requests aimed at suppressing accurate public reporting.</span>
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#0F172A] border border-slate-800 space-y-3">
-                <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
-                  Prefer a Live Consultation First?
-                </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Book a confidential 15-minute call with our senior media removal specialists via Google Meet.
-                </p>
+              <div className="pt-2">
                 <button
                   type="button"
                   onClick={onScheduleCall}
-                  className="inline-flex items-center gap-2 bg-[#0B0F19] hover:bg-slate-800 text-blue-300 font-extrabold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-[#0F172A] hover:bg-slate-800 text-blue-300 font-extrabold text-xs px-4 py-3 rounded-xl border border-slate-700 transition-all cursor-pointer min-h-[44px]"
                 >
                   <Video className="w-4 h-4 text-[#60A5FA]" />
-                  <span>Schedule a Call (Google Meet)</span>
+                  <span>Schedule a Call First</span>
                 </button>
               </div>
             </div>
@@ -639,15 +486,14 @@ export function NewsRemovalPage({
                 <div className="px-6 py-4 bg-[#0B0F19] border-b border-slate-800 flex items-center justify-between">
                   <div>
                     <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#60A5FA] block">
-                      NEWS &amp; MEDIA ARTICLE REMOVAL
+                      NEWS &amp; MEDIA AUDIT
                     </span>
                     <h3 className="font-display text-lg font-extrabold text-white">
-                      Request Link Audit &amp; Quote
+                      Submit Article for Free Audit
                     </h3>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-950/80 border border-blue-500/40 font-mono text-[11px] font-bold text-blue-300">
-                    <Lock className="w-3.5 h-3.5 text-[#60A5FA]" />
-                    100% Escrow Protected
+                  <span className="font-mono text-xs font-semibold text-slate-300">
+                    Escrow.com Eligible
                   </span>
                 </div>
 
@@ -660,34 +506,23 @@ export function NewsRemovalPage({
                         </div>
                         <div>
                           <div className="font-mono text-xs font-bold uppercase text-[#60A5FA]">
-                            Article Audit Logged
+                            Audit Request Logged
                           </div>
-                          <h4 className="font-display text-xl font-extrabold text-white">
+                          <h3 className="font-display text-xl font-extrabold text-white">
                             Case ID: {submittedNewsCase.caseId}
-                          </h4>
+                          </h3>
                         </div>
                       </div>
 
                       <div className="p-4 rounded-xl bg-[#0B0F19] border border-slate-800 text-slate-300 text-sm leading-relaxed font-medium">
-                        Thank you for your submission. If you do not see our email reply within a few hours or if it lands in your spam folder, click below to chat with us instantly on WhatsApp.
-                      </div>
-
-                      <div className="rounded-xl bg-[#0B0F19] border border-slate-800 p-4 font-mono text-xs space-y-1.5 text-slate-400">
-                        <div>
-                          <span className="text-slate-500">Client:</span>{' '}
-                          <strong className="text-white">{submittedNewsCase.name}</strong> ({submittedNewsCase.email})
-                        </div>
-                        <div className="truncate">
-                          <span className="text-slate-500">Article URL:</span>{' '}
-                          <strong className="text-white">{submittedNewsCase.url}</strong>
-                        </div>
+                        Thank you for your submission. We review new submissions {BUSINESS_CONFIG.auditTurnaround}. If you prefer, you can also reach us directly on WhatsApp below.
                       </div>
 
                       <a
                         href={buildWhatsAppUrl(submittedNewsCase)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="pw-btn-primary w-full inline-flex items-center justify-center gap-2.5 text-white font-extrabold text-[15px] py-4 px-6 rounded-xl cursor-pointer"
+                        className="pw-btn-primary w-full inline-flex items-center justify-center gap-2.5 text-white font-extrabold text-[15px] py-4 px-6 rounded-xl cursor-pointer min-h-[44px]"
                       >
                         <PhoneCall className="w-5 h-5" />
                         <span>WhatsApp</span>
@@ -696,10 +531,10 @@ export function NewsRemovalPage({
 
                       <a
                         href={buildDirectEmailUrl(submittedNewsCase)}
-                        className="w-full inline-flex items-center justify-center gap-2.5 bg-[#0B0F19] hover:bg-slate-800 text-white font-bold text-xs py-3.5 px-5 rounded-xl border border-slate-700 transition-all cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2.5 bg-[#0B0F19] hover:bg-slate-800 text-white font-bold text-xs py-3.5 px-5 rounded-xl border border-slate-700 transition-all cursor-pointer min-h-[44px]"
                       >
                         <Mail className="w-4 h-4 text-[#60A5FA]" />
-                        <span>Dispatch Direct Email Copy</span>
+                        <span>Open Direct Email Copy</span>
                         <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
                       </a>
 
@@ -713,55 +548,17 @@ export function NewsRemovalPage({
                         }}
                         className="w-full text-center text-xs text-slate-400 hover:text-white underline cursor-pointer pt-1"
                       >
-                        Submit another article URL for evaluation
+                        Submit another article URL
                       </button>
                     </div>
                   ) : (
                     <form onSubmit={handleNewsAuditSubmit} className="space-y-4">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label
-                            htmlFor="news-full-name"
-                            className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
-                          >
-                            Full Name *
-                          </label>
-                          <input
-                            id="news-full-name"
-                            type="text"
-                            required
-                            value={newsName}
-                            onChange={(e) => setNewsName(e.target.value)}
-                            placeholder="Jordan Vance"
-                            className="w-full px-4 py-3.5 rounded-xl border border-slate-700 bg-[#0B0F19] text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/20 outline-none text-sm transition-all"
-                          />
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="news-email"
-                            className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
-                          >
-                            Email *
-                          </label>
-                          <input
-                            id="news-email"
-                            type="email"
-                            required
-                            value={newsEmail}
-                            onChange={(e) => setNewsEmail(e.target.value)}
-                            placeholder="jordan@organization.com"
-                            className="w-full px-4 py-3.5 rounded-xl border border-slate-700 bg-[#0B0F19] text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/20 outline-none text-sm transition-all"
-                          />
-                        </div>
-                      </div>
-
                       <div>
                         <label
                           htmlFor="news-article-url"
                           className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
                         >
-                          Article URL to Audit *
+                          Article URL *
                         </label>
                         <input
                           id="news-article-url"
@@ -769,25 +566,8 @@ export function NewsRemovalPage({
                           required
                           value={newsArticleUrl}
                           onChange={(e) => setNewsArticleUrl(e.target.value)}
-                          placeholder="https://publication.com/article-slug..."
+                          placeholder="https://publication.com/article-slug"
                           className="w-full px-4 py-3.5 rounded-xl border border-slate-700 bg-[#0B0F19] text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/20 outline-none text-sm font-mono transition-all"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="news-keywords"
-                          className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
-                        >
-                          Target Keywords
-                        </label>
-                        <input
-                          id="news-keywords"
-                          type="text"
-                          value={newsKeywords}
-                          onChange={(e) => setNewsKeywords(e.target.value)}
-                          placeholder="Full Name, Brand Name, Executive Title"
-                          className="w-full px-4 py-3.5 rounded-xl border border-slate-700 bg-[#0B0F19] text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/20 outline-none text-sm transition-all"
                         />
                       </div>
 
@@ -796,15 +576,70 @@ export function NewsRemovalPage({
                           htmlFor="news-notes"
                           className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
                         >
-                          Additional Notes
+                          What is wrong / policy or legal issue *
                         </label>
                         <textarea
                           id="news-notes"
                           rows={3}
+                          required
                           value={newsNotes}
                           onChange={(e) => setNewsNotes(e.target.value)}
-                          placeholder="Factual inaccuracies, outdated claims, or syndication details..."
+                          placeholder="Describe factual inaccuracies, privacy disclosures, or legal basis..."
                           className="w-full px-4 py-3 rounded-xl border border-slate-700 bg-[#0B0F19] text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/20 outline-none text-sm transition-all resize-none"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label
+                            htmlFor="news-email"
+                            className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
+                          >
+                            Your Email *
+                          </label>
+                          <input
+                            id="news-email"
+                            type="email"
+                            required
+                            value={newsEmail}
+                            onChange={(e) => setNewsEmail(e.target.value)}
+                            placeholder="you@company.com"
+                            className="w-full px-4 py-3.5 rounded-xl border border-slate-700 bg-[#0B0F19] text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/20 outline-none text-sm transition-all"
+                          />
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="news-full-name"
+                            className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
+                          >
+                            Your Name (Optional)
+                          </label>
+                          <input
+                            id="news-full-name"
+                            type="text"
+                            value={newsName}
+                            onChange={(e) => setNewsName(e.target.value)}
+                            placeholder="Optional"
+                            className="w-full px-4 py-3.5 rounded-xl border border-slate-700 bg-[#0B0F19] text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/20 outline-none text-sm transition-all"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="news-keywords"
+                          className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2"
+                        >
+                          Search Keywords / Company (Optional)
+                        </label>
+                        <input
+                          id="news-keywords"
+                          type="text"
+                          value={newsKeywords}
+                          onChange={(e) => setNewsKeywords(e.target.value)}
+                          placeholder="Name or company appearing in search"
+                          className="w-full px-4 py-3.5 rounded-xl border border-slate-700 bg-[#0B0F19] text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/20 outline-none text-sm transition-all"
                         />
                       </div>
 
@@ -818,43 +653,17 @@ export function NewsRemovalPage({
                       <button
                         type="submit"
                         disabled={isNewsSubmitting}
-                        className="pw-btn-primary w-full inline-flex items-center justify-center gap-2.5 disabled:opacity-60 text-white font-extrabold text-[15.5px] py-4 px-6 rounded-xl cursor-pointer"
+                        className="pw-btn-primary w-full inline-flex items-center justify-center gap-2.5 disabled:opacity-60 text-white font-extrabold text-[15.5px] py-4 px-6 rounded-xl cursor-pointer min-h-[44px]"
                       >
                         <span>
-                          {isNewsSubmitting ? 'Submitting Article Audit...' : 'Request Link Audit & Quote'}
+                          {isNewsSubmitting ? 'Submitting...' : 'Submit article link for free audit'}
                         </span>
                         <ArrowRight className="w-5 h-5 stroke-[2.5]" />
                       </button>
 
-                      <div className="pt-3 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-slate-800">
-                          <div className="w-7 h-7 rounded-lg bg-blue-950/80 border border-blue-500/30 text-[#60A5FA] flex items-center justify-center shrink-0">
-                            <Lock className="w-3.5 h-3.5" />
-                          </div>
-                          <div>
-                            <div className="text-[11.5px] font-extrabold text-white leading-tight">
-                              Escrow.com Security Verified
-                            </div>
-                            <div className="text-[10.5px] text-slate-400 leading-tight mt-0.5">
-                              Released only post-deindexing
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0B0F19] border border-slate-800">
-                          <div className="w-7 h-7 rounded-lg bg-blue-950/80 border border-blue-500/30 text-[#60A5FA] flex items-center justify-center shrink-0">
-                            <ShieldCheck className="w-3.5 h-3.5" />
-                          </div>
-                          <div>
-                            <div className="text-[11.5px] font-extrabold text-white leading-tight">
-                              Mutual NDA Guaranteed
-                            </div>
-                            <div className="text-[10.5px] text-slate-400 leading-tight mt-0.5">
-                              Zero secondary media exposure
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                      <p className="text-[11px] text-slate-400 text-center">
+                        Handled confidentially · Mutual NDA available on request · Outcomes depend on publishers and search engines.
+                      </p>
                     </form>
                   )}
                 </div>

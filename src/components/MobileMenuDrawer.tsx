@@ -5,16 +5,17 @@ import {
   Star,
   BookOpen,
   Building2,
+  Scale,
+  Lock,
   ArrowRight,
   X,
 } from 'lucide-react';
-
-type ActivePage = 'reddit' | 'news' | 'insights' | 'reviews' | 'about';
+import type { AppPageRoute } from '../utils/seoSchema';
 
 interface MobileMenuDrawerProps {
-  activePage: ActivePage;
+  activePage: AppPageRoute;
   onClose: () => void;
-  onSelectPage: (page: ActivePage, targetHash?: string) => void;
+  onSelectPage: (page: AppPageRoute, targetHash?: string) => void;
 }
 
 export function MobileMenuDrawer({
@@ -23,39 +24,51 @@ export function MobileMenuDrawer({
   onSelectPage,
 }: MobileMenuDrawerProps) {
   const navItems: {
-    page: ActivePage;
+    page: AppPageRoute;
     label: string;
     subtitle: string;
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
     {
       page: 'reddit',
-      label: 'Reddit Thread Removal',
-      subtitle: 'Source deletion + Google & AI cache purge',
+      label: 'Reddit Post Removal',
+      subtitle: 'Policy & legal submissions via Escrow.com',
       icon: ShieldCheck,
     },
     {
       page: 'news',
       label: 'News & Media Removal',
-      subtitle: 'Publisher outreach & Google News de-indexing',
+      subtitle: 'Publisher outreach & search refresh support',
       icon: Globe,
     },
     {
       page: 'reviews',
-      label: 'Review Management',
+      label: 'Review Support',
       subtitle: 'Google Maps, Trustpilot, Glassdoor & Sitejabber',
       icon: Star,
     },
     {
+      page: 'eligibility',
+      label: 'Eligibility & Ethics',
+      subtitle: 'What qualifies and what we decline',
+      icon: Scale,
+    },
+    {
+      page: 'escrow',
+      label: 'Refund & Escrow Policy',
+      subtitle: 'How Escrow.com pay-on-success works',
+      icon: Lock,
+    },
+    {
       page: 'insights',
-      label: 'Insights & Blog',
-      subtitle: 'Legal compliance & de-indexing briefings',
+      label: 'Q&A Guides',
+      subtitle: 'Plain guides on Reddit, Google & Escrow',
       icon: BookOpen,
     },
     {
       page: 'about',
-      label: 'About PostWipe',
-      subtitle: 'Agency credentials & Escrow.com terms',
+      label: 'About & Contact',
+      subtitle: 'Business details & direct contact desk',
       icon: Building2,
     },
   ];
@@ -77,13 +90,13 @@ export function MobileMenuDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+              className="w-11 h-11 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer flex items-center justify-center"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <nav className="space-y-2">
+          <nav className="space-y-2" aria-label="Mobile sections">
             {navItems.map((item) => {
               const IconComp = item.icon;
               const isActive = activePage === item.page;
@@ -95,7 +108,7 @@ export function MobileMenuDrawer({
                     onSelectPage(item.page);
                     onClose();
                   }}
-                  className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 cursor-pointer ${
+                  className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 cursor-pointer min-h-[44px] ${
                     isActive
                       ? 'bg-blue-950/60 border-blue-500/40 text-white'
                       : 'bg-[#0F172A] border-slate-800 text-slate-300 hover:border-slate-700'
@@ -124,16 +137,6 @@ export function MobileMenuDrawer({
           <button
             type="button"
             onClick={() => {
-              onSelectPage('reddit', '#case-results');
-              onClose();
-            }}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#0F172A] border border-slate-800 text-slate-200 text-xs font-bold text-center cursor-pointer"
-          >
-            View Verified Case Results
-          </button>
-          <button
-            type="button"
-            onClick={() => {
               onSelectPage(
                 activePage === 'news' ? 'news' : activePage === 'reviews' ? 'reviews' : 'reddit',
                 activePage === 'news'
@@ -144,9 +147,9 @@ export function MobileMenuDrawer({
               );
               onClose();
             }}
-            className="pw-btn-primary w-full inline-flex items-center justify-center gap-2 text-white font-bold text-sm py-3 px-4 rounded-xl border border-blue-500/40 cursor-pointer"
+            className="pw-btn-primary w-full inline-flex items-center justify-center gap-2 text-white font-bold text-sm py-3 px-4 rounded-xl border border-blue-500/40 cursor-pointer min-h-[44px]"
           >
-            <span>Free 12h Link Audit</span>
+            <span>Submit Reddit link for free audit</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

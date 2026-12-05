@@ -10,7 +10,7 @@ export interface SubmittedCaseDetails {
 export const WHATSAPP_BASE_URL = 'https://wa.me/21695022973';
 
 export const WEB3FORMS_ACCESS_KEY =
-  (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined) ||
+  (import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY as string | undefined) ||
   'e78de3f1-0676-470e-b5a1-092bb88eeccf';
 
 export function buildWhatsAppUrl(details: SubmittedCaseDetails | null): string {

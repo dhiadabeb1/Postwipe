@@ -1,3 +1,16 @@
+import { BUSINESS_CONFIG } from '../config/business';
+
+export type AppPageRoute =
+  | 'reddit'
+  | 'news'
+  | 'reviews'
+  | 'about'
+  | 'eligibility'
+  | 'escrow'
+  | 'terms'
+  | 'privacy'
+  | 'insights';
+
 export interface SchemaFaqItem {
   q: string;
   a: string;
@@ -12,10 +25,6 @@ export interface ArticleSchemaInput {
   publishedDateIso: string;
   updatedDateIso: string;
   tags: string[];
-  author: {
-    name: string;
-    role: string;
-  };
   wordCount?: number;
   sections?: {
     heading: string;
@@ -24,11 +33,127 @@ export interface ArticleSchemaInput {
   faqs: SchemaFaqItem[];
 }
 
+export interface RouteSeoEntry {
+  path: string;
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  ogType: 'website' | 'article';
+}
+
+/**
+ * Route-level SEO metadata.
+ * Every title is strictly 50-60 characters and every description is strictly 140-160 characters.
+ */
+export const ROUTE_SEO: Record<Exclude<AppPageRoute, 'insights'>, RouteSeoEntry> = {
+  reddit: {
+    path: '/',
+    title: 'Reddit Post Removal Service | Escrow Protected | PostWipe',
+    description:
+      'Submit a Reddit post or comment for free eligibility review. We file via official Reddit reporting and legal channels, using Escrow.com pay-on-success.',
+    canonicalUrl: 'https://postwipe.com/',
+    ogType: 'website',
+  },
+  news: {
+    path: '/news-removal',
+    title: 'News & Media Article Removal Help | Escrow.com | PostWipe',
+    description:
+      'Targeted removal requests for eligible online news articles via publisher and legal channels. Pay via Escrow.com only if the agreed removal succeeds.',
+    canonicalUrl: 'https://postwipe.com/news-removal',
+    ogType: 'website',
+  },
+  reviews: {
+    path: '/reviews',
+    title: 'Review Removal & Reputation Support | Escrow | PostWipe',
+    description:
+      'Eligibility review and takedown filings for policy-violating Google Maps, Trustpilot, Glassdoor, and Sitejabber reviews via Escrow.com pay-on-success.',
+    canonicalUrl: 'https://postwipe.com/reviews',
+    ogType: 'website',
+  },
+  about: {
+    path: '/about',
+    title: 'About & Contact PostWipe | Policy Removal via Escrow.com',
+    description:
+      'Learn how PostWipe evaluates Reddit and web removal requests, how our team works through official channels, and how to contact our support desk directly.',
+    canonicalUrl: 'https://postwipe.com/about',
+    ogType: 'website',
+  },
+  eligibility: {
+    path: '/eligibility',
+    title: 'Eligibility & Ethics Policy | Content Rules | PostWipe',
+    description:
+      'Read PostWipe eligibility and ethics rules. We only handle content violating Reddit rules or law, and we decline takedowns of truthful customer reviews.',
+    canonicalUrl: 'https://postwipe.com/eligibility',
+    ogType: 'website',
+  },
+  escrow: {
+    path: '/escrow-policy',
+    title: 'Refund & Escrow.com Policy | Pay on Success | PostWipe',
+    description:
+      'Understand how Escrow.com holds funds during a removal request, what counts as verified success, and how deposits are returned if removal does not occur.',
+    canonicalUrl: 'https://postwipe.com/escrow-policy',
+    ogType: 'website',
+  },
+  terms: {
+    path: '/terms',
+    title: 'Terms of Service | Engagement Scope & Limits | PostWipe',
+    description:
+      'Review PostWipe Terms of Service covering eligibility audits, Escrow.com settlement, third-party platform independence, and no-guarantee disclaimers.',
+    canonicalUrl: 'https://postwipe.com/terms',
+    ogType: 'website',
+  },
+  privacy: {
+    path: '/privacy',
+    title: 'Privacy Policy | Case Intake & Data Rules | PostWipe',
+    description:
+      'Learn what information PostWipe collects during free link audits, how intake data is routed, and how to request deletion of your submitted details.',
+    canonicalUrl: 'https://postwipe.com/privacy',
+    ogType: 'website',
+  },
+};
+
+export const INSIGHTS_INDEX_SEO: RouteSeoEntry = {
+  path: '/insights',
+  title: 'Reddit Removal & Search De-Indexing Guides | PostWipe',
+  description:
+    'Plain-language Q&A guides explaining Reddit content policy reporting, Google search result updates, and Escrow.com protection for removal engagements.',
+  canonicalUrl: 'https://postwipe.com/insights',
+  ogType: 'website',
+};
+
+export const GUIDE_SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
+  'how-to-remove-a-reddit-post-about-you': {
+    title: 'How to Remove a Reddit Post About You | Guide | PostWipe',
+    description:
+      'Step-by-step guide to checking if a Reddit post qualifies for removal via Reddit reporting or legal channels, and when to handle it yourself or hire help.',
+  },
+  'what-reddit-content-policy-violations-qualify-for-removal': {
+    title: 'Which Reddit Violations Qualify for Removal | PostWipe',
+    description:
+      'Learn which Reddit Rules and legal grounds support removal, including doxxing, harassment, impersonation, and copyright, versus criticism that stays live.',
+  },
+  'how-long-does-reddit-removal-take': {
+    title: 'How Long Does Reddit Post Removal Take? | FAQ | PostWipe',
+    description:
+      'Realistic timelines for Reddit policy and legal reviews, what slows down moderation decisions, and why Google search results update separately afterwards.',
+  },
+  'reddit-post-vs-google-search-result-difference': {
+    title: 'Reddit Post vs Google Search Result Explained | PostWipe',
+    description:
+      'Why deleting a Reddit post does not immediately update Google search snippets, and how Google Outdated Content Removal requests help refresh results.',
+  },
+  'how-escrow-works-for-pay-on-success-services': {
+    title: 'How Escrow Works for Pay-on-Success Services | PostWipe',
+    description:
+      'Plain-language breakdown of how Escrow.com holds funds during content removal, defines successful delivery, and returns deposits if a target stays live.',
+  },
+};
+
 export const HOMEPAGE_ORGANIZATION_SCHEMA = {
   '@type': ['Organization', 'ProfessionalService'],
   '@id': 'https://postwipe.com/#organization',
-  name: 'PostWipe',
-  alternateName: 'PostWipe Content Removal & Search De-Indexing',
+  name: BUSINESS_CONFIG.brandName,
+  alternateName: 'PostWipe Content Removal & Search Snippet Support',
   url: 'https://postwipe.com/',
   logo: {
     '@type': 'ImageObject',
@@ -38,43 +163,38 @@ export const HOMEPAGE_ORGANIZATION_SCHEMA = {
   },
   image: 'https://postwipe.com/og-image.png',
   description:
-    'Corporate online reputation compliance firm specializing in permanent Reddit thread deletion, review takedowns, news article removal, and Google/AI search de-indexing backed by Escrow.com.',
-  email: 'support@postwipe.com',
-  sameAs: [
-    'https://wa.me/21695022973',
-  ],
+    'Independent content removal assistance service focused on eligible Reddit posts and comments, policy-violating reviews, and search snippet refresh requests via Escrow.com pay-on-success.',
+  email: BUSINESS_CONFIG.supportEmail,
   priceRange: 'From $300',
   areaServed: 'Worldwide',
   contactPoint: {
     '@type': 'ContactPoint',
-    contactType: 'Compliance & Audit Desk',
-    email: 'support@postwipe.com',
+    contactType: 'Case Intake & Support Desk',
+    email: BUSINESS_CONFIG.supportEmail,
     availableLanguage: ['English'],
   },
   knowsAbout: [
-    'Reddit Post & Comment Removal',
-    'Google Search Engine De-Indexing',
-    'News & Media Article Removal',
-    'Review Management & Suppression',
-    'Defamation & Editorial Compliance',
-    'DMCA & Privacy Takedowns',
-    'Escrow-Protected Reputation Management',
+    'Reddit Content Policy Reporting',
+    'Reddit Legal & Privacy Removal Requests',
+    'Google Outdated Content Removal Requests',
+    'Online Defamation & Harassment Policy Evaluation',
+    'Escrow.com Pay-on-Success Transactions',
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Pay-on-Success Content Removal Services',
+    name: 'Pay-on-Success Content Removal Assistance',
     itemListElement: [
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
           '@id': 'https://postwipe.com/#reddit-service',
-          name: 'Reddit Post & Comment Removal',
-          serviceType: 'Reddit Content Removal & AI Search Cache Clearing',
+          name: 'Reddit Post & Comment Removal Assistance',
+          serviceType: 'Reddit Policy & Legal Removal Filing Assistance',
           provider: { '@id': 'https://postwipe.com/#organization' },
           url: 'https://postwipe.com/',
           description:
-            'Permanent source deletion of defamatory Reddit threads and comments via corporate policy compliance, followed by Google, Bing, ChatGPT, and Perplexity cache de-indexing.',
+            'Targeted removal requests for eligible Reddit posts and comments submitted through official Reddit reporting and legal channels, paired with Google Outdated Content Removal filings after source removal.',
         },
       },
       {
@@ -82,12 +202,12 @@ export const HOMEPAGE_ORGANIZATION_SCHEMA = {
         itemOffered: {
           '@type': 'Service',
           '@id': 'https://postwipe.com/news-removal#service',
-          name: 'News & Media Article Removal',
-          serviceType: 'Online Media Takedown & Google Search De-Indexing',
+          name: 'News & Media Article Removal Support',
+          serviceType: 'Publisher Outreach & Legal Compliance Support',
           provider: { '@id': 'https://postwipe.com/#organization' },
           url: 'https://postwipe.com/news-removal',
           description:
-            'Complete source removal of damaging news articles, online publications, and digital press coverage paired with Google search de-indexing on a 100% Escrow-protected Pay-on-Success basis.',
+            'Assistance with publisher correction, privacy, or removal requests for eligible online news articles, plus search snippet refresh requests after source changes.',
         },
       },
       {
@@ -95,12 +215,12 @@ export const HOMEPAGE_ORGANIZATION_SCHEMA = {
         itemOffered: {
           '@type': 'Service',
           '@id': 'https://postwipe.com/reviews#service',
-          name: 'Review Management & Suppression Services',
-          serviceType: 'Review Removal & Brand Rating Recovery',
+          name: 'Review Reporting & Reputation Support',
+          serviceType: 'Platform Policy Review Reporting',
           provider: { '@id': 'https://postwipe.com/#organization' },
           url: 'https://postwipe.com/reviews',
           description:
-            'Removal of fake, defamatory, or policy-violating reviews across Google Maps, Trustpilot, Glassdoor, and Sitejabber backed by Escrow.com protection.',
+            'Evaluation and reporting of fake, conflict-of-interest, or policy-violating reviews across Google Maps, Trustpilot, Glassdoor, and Sitejabber via Escrow.com.',
         },
       },
     ],
@@ -110,31 +230,54 @@ export const HOMEPAGE_ORGANIZATION_SCHEMA = {
 export const HOMEPAGE_FIVE_FAQS: SchemaFaqItem[] = [
   {
     q: 'What if the subreddit moderators already ignored or rejected our takedown request?',
-    a: 'Subreddit moderators are unpaid community volunteers who frequently reject business requests, or worse, publicly screenshot your message to mock your brand. PostWipe never contacts volunteer subreddit moderators. Our specialists escalate directly through corporate Trust & Safety, intellectual property, and sitewide Content Policy compliance channels.',
+    a: 'Subreddit moderators are community volunteers who are not obligated to remove posts or keep messages private. PostWipe does not contact volunteer subreddit moderators on your behalf. Instead, our team reviews whether the content violates Reddit Rules or applicable law and submits structured removal requests through Reddit official reporting and legal channels.',
   },
   {
-    q: 'How does the Escrow.com payment protection work?',
-    a: 'After our free 12-hour audit confirms your link is actionable, we provide a fixed quote starting from $300. Your payment is deposited into a regulated Escrow.com transaction. Funds remain locked in escrow while we execute the removal and are released to PostWipe only after you verify the target content is permanently deleted. If we do not remove it within the agreed timeframe, Escrow.com refunds 100% of your deposit.',
+    q: 'How does Escrow.com payment protection work?',
+    a: 'After a free audit confirms whether your link appears eligible, we provide a fixed quote starting from $300 for single-comment scopes. You deposit funds with Escrow.com, an independent licensed escrow provider. Payment is released to PostWipe only after you inspect and verify the agreed outcome. If removal does not occur within the agreed timeframe, the deposit is returned per Escrow.com rules.',
   },
   {
-    q: 'Should we choose a Targeted Comment Wipe or a Full Thread Deletion?',
-    a: 'If the main Reddit post is neutral and only one or two replies contain false allegations, a Targeted Comment Wipe removes those specific replies cleanly. If the thread title itself contains damaging keywords or false accusations ranking on Google, we recommend a Full Thread Deletion so the entire URL can be de-indexed from Google, Bing, ChatGPT, and Perplexity.',
+    q: 'What types of Reddit posts or comments do you decline?',
+    a: 'We only accept content that violates Reddit Content Policy or applicable law, such as doxxing, impersonation, targeted harassment, non-consensual media, copyright or trademark infringement, or actionable defamation. We do not remove truthful customer reviews or legitimate criticism, and we decline those requests during screening.',
   },
   {
-    q: 'How fast do Google, ChatGPT, and Perplexity stop showing the deleted Reddit thread?',
-    a: 'Once a Reddit thread or article is permanently deleted at the source, Google and Bing normally take weeks to recrawl it naturally. PostWipe accelerates this immediately by submitting verified dead-link cache purge requests across search engines, clearing the snippet from Google search results and AI answer engines within 24 to 72 hours.',
+    q: 'How do Google, ChatGPT, and Perplexity update after a Reddit post is removed?',
+    a: 'Deleting a post on Reddit does not immediately erase cached text in search engines or AI summaries. Once source removal is confirmed, we can submit Google Outdated Content Removal and refresh requests. Search engines and AI tools decide when to recrawl pages independently, so exact timing is not guaranteed.',
   },
   {
-    q: 'Will the original poster or competitors know our company hired PostWipe?',
-    a: 'No. Every audit and policy escalation is conducted under strict Mutual NDA. Because removals are executed through formal platform policy enforcement rather than public replies or mass-reporting bots, there is zero public footprint linking the removal back to your brand.',
+    q: 'How confidential is the intake and removal process?',
+    a: 'Submitted links and contact details are handled confidentially by our team, and a mutual NDA is available upon request. Because we submit through official Reddit reporting and legal channels rather than debating in thread comments or messaging moderators, we reduce the risk of public backlash, though outcomes and confidentiality across third parties are not guaranteed.',
   },
 ];
+
+export const WEBSITE_SCHEMA = {
+  '@type': 'WebSite',
+  '@id': 'https://postwipe.com/#website',
+  url: 'https://postwipe.com/',
+  name: BUSINESS_CONFIG.brandName,
+  publisher: { '@id': 'https://postwipe.com/#organization' },
+  inLanguage: 'en-US',
+};
+
+function buildBreadcrumb(items: { name: string; url: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
 
 export function buildHomepageSchema() {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      WEBSITE_SCHEMA,
       HOMEPAGE_ORGANIZATION_SCHEMA,
+      buildBreadcrumb([{ name: 'Home', url: 'https://postwipe.com/' }]),
       {
         '@type': 'FAQPage',
         '@id': 'https://postwipe.com/#faq',
@@ -155,17 +298,117 @@ export function buildAboutPageSchema() {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      WEBSITE_SCHEMA,
       HOMEPAGE_ORGANIZATION_SCHEMA,
+      buildBreadcrumb([
+        { name: 'Home', url: 'https://postwipe.com/' },
+        { name: 'About & Contact', url: 'https://postwipe.com/about' },
+      ]),
       {
         '@type': 'AboutPage',
         '@id': 'https://postwipe.com/about#webpage',
         url: 'https://postwipe.com/about',
-        name: 'About PostWipe | Enterprise Reputation & Content Removal Agency',
-        description:
-          'Learn how PostWipe removes defamatory Reddit threads, damaging news articles, fake reviews, and Google search results on a 100% Pay-on-Success model via Escrow.com.',
+        name: ROUTE_SEO.about.title,
+        description: ROUTE_SEO.about.description,
         inLanguage: 'en-US',
         about: { '@id': 'https://postwipe.com/#organization' },
         mainEntity: { '@id': 'https://postwipe.com/#organization' },
+        publisher: { '@id': 'https://postwipe.com/#organization' },
+      },
+    ],
+  };
+}
+
+export function buildStaticWebPageSchema(routeKey: 'eligibility' | 'escrow' | 'terms' | 'privacy', label: string) {
+  const seo = ROUTE_SEO[routeKey];
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      WEBSITE_SCHEMA,
+      HOMEPAGE_ORGANIZATION_SCHEMA,
+      buildBreadcrumb([
+        { name: 'Home', url: 'https://postwipe.com/' },
+        { name: label, url: seo.canonicalUrl },
+      ]),
+      {
+        '@type': 'WebPage',
+        '@id': `${seo.canonicalUrl}#webpage`,
+        url: seo.canonicalUrl,
+        name: seo.title,
+        description: seo.description,
+        inLanguage: 'en-US',
+        about: { '@id': 'https://postwipe.com/#organization' },
+        publisher: { '@id': 'https://postwipe.com/#organization' },
+      },
+    ],
+  };
+}
+
+export function buildServicePageSchema(
+  page: 'news' | 'reviews',
+  faqs: SchemaFaqItem[] = []
+) {
+  const isNews = page === 'news';
+  const seo = isNews ? ROUTE_SEO.news : ROUTE_SEO.reviews;
+  const label = isNews ? 'News Removal' : 'Review Support';
+
+  const graph: Record<string, unknown>[] = [
+    WEBSITE_SCHEMA,
+    HOMEPAGE_ORGANIZATION_SCHEMA,
+    buildBreadcrumb([
+      { name: 'Home', url: 'https://postwipe.com/' },
+      { name: label, url: seo.canonicalUrl },
+    ]),
+    {
+      '@type': 'WebPage',
+      '@id': `${seo.canonicalUrl}#webpage`,
+      url: seo.canonicalUrl,
+      name: seo.title,
+      description: seo.description,
+      inLanguage: 'en-US',
+      about: { '@id': 'https://postwipe.com/#organization' },
+      publisher: { '@id': 'https://postwipe.com/#organization' },
+    },
+  ];
+
+  if (faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${seo.canonicalUrl}#faq`,
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+}
+
+export function buildInsightsIndexSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      WEBSITE_SCHEMA,
+      HOMEPAGE_ORGANIZATION_SCHEMA,
+      buildBreadcrumb([
+        { name: 'Home', url: 'https://postwipe.com/' },
+        { name: 'Guides', url: INSIGHTS_INDEX_SEO.canonicalUrl },
+      ]),
+      {
+        '@type': 'CollectionPage',
+        '@id': 'https://postwipe.com/insights#webpage',
+        url: INSIGHTS_INDEX_SEO.canonicalUrl,
+        name: INSIGHTS_INDEX_SEO.title,
+        description: INSIGHTS_INDEX_SEO.description,
+        inLanguage: 'en-US',
         publisher: { '@id': 'https://postwipe.com/#organization' },
       },
     ],
@@ -182,83 +425,72 @@ export function buildArticlePageSchema(article: ArticleSchemaInput) {
       .trim()
       .split(/\s+/).length;
 
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      HOMEPAGE_ORGANIZATION_SCHEMA,
-      {
-        '@type': 'Article',
-        '@id': `${articleUrl}#article`,
-        mainEntityOfPage: {
-          '@type': 'WebPage',
-          '@id': articleUrl,
-        },
-        url: articleUrl,
-        headline: article.title,
-        description: article.executiveSummary,
-        image: 'https://postwipe.com/og-image.png',
-        datePublished: article.publishedDateIso,
-        dateModified: article.updatedDateIso,
-        articleSection: article.tags[0] || 'Compliance & Reputation',
-        keywords: article.tags.join(', '),
-        wordCount: bodyWords,
-        author: {
-          '@type': 'Person',
-          name: article.author.name,
-          jobTitle: article.author.role,
-          worksFor: { '@id': 'https://postwipe.com/#organization' },
-        },
-        publisher: { '@id': 'https://postwipe.com/#organization' },
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${articleUrl}#faq`,
-        mainEntity: article.faqs.map((item) => ({
-          '@type': 'Question',
-          name: item.q,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.a,
-          },
-        })),
-      },
-    ],
-  };
-}
+  const hasNamedAuthor = BUSINESS_CONFIG.guideAuthorName.trim().length > 0;
+  const authorSchema = hasNamedAuthor
+    ? {
+        '@type': 'Person',
+        name: BUSINESS_CONFIG.guideAuthorName,
+        jobTitle: BUSINESS_CONFIG.guideAuthorRole,
+        worksFor: { '@id': 'https://postwipe.com/#organization' },
+      }
+    : {
+        '@type': 'Organization',
+        '@id': 'https://postwipe.com/#organization',
+        name: 'PostWipe Editorial Team',
+      };
 
-export function buildServicePageSchema(page: 'news' | 'reviews') {
-  const isNews = page === 'news';
-  const pageUrl = isNews ? 'https://postwipe.com/news-removal' : 'https://postwipe.com/reviews';
-  const pageTitle = isNews
-    ? 'News & Media Article Removal | PostWipe'
-    : 'Review Management & Suppression Services | PostWipe';
-  const pageDescription = isNews
-    ? 'Complete removal of damaging news articles and online media publications paired with Google search de-indexing on a Pay-on-Success model via Escrow.com.'
-    : 'Removal and suppression of defamatory reviews on Google Maps, Trustpilot, Glassdoor, and Sitejabber protected by Escrow.com.';
-
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      HOMEPAGE_ORGANIZATION_SCHEMA,
-      {
+  const graph: Record<string, unknown>[] = [
+    WEBSITE_SCHEMA,
+    HOMEPAGE_ORGANIZATION_SCHEMA,
+    buildBreadcrumb([
+      { name: 'Home', url: 'https://postwipe.com/' },
+      { name: 'Guides', url: 'https://postwipe.com/insights' },
+      { name: article.title, url: articleUrl },
+    ]),
+    {
+      '@type': 'Article',
+      '@id': `${articleUrl}#article`,
+      mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': `${pageUrl}#webpage`,
-        url: pageUrl,
-        name: pageTitle,
-        description: pageDescription,
-        about: { '@id': 'https://postwipe.com/#organization' },
-        publisher: { '@id': 'https://postwipe.com/#organization' },
+        '@id': articleUrl,
       },
-    ],
+      url: articleUrl,
+      headline: article.title,
+      description: article.executiveSummary,
+      image: 'https://postwipe.com/og-image.png',
+      datePublished: article.publishedDateIso,
+      dateModified: article.updatedDateIso,
+      articleSection: article.tags[0] || 'Reddit Policy & Escrow Guides',
+      keywords: article.tags.join(', '),
+      wordCount: bodyWords,
+      author: authorSchema,
+      publisher: { '@id': 'https://postwipe.com/#organization' },
+    },
+  ];
+
+  if (article.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${articleUrl}#faq`,
+      mainEntity: article.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
   };
 }
 
 const MANAGED_SCHEMA_SCRIPT_ID = 'postwipe-jsonld';
 
-/**
- * Guarantees exactly one <script type="application/ld+json"> element exists in document.head
- * by reusing the SSR/static placeholder script tag (#postwipe-jsonld) and removing any duplicates.
- */
 export function syncJsonLdSchema(schemaPayload: Record<string, unknown>): void {
   if (typeof document === 'undefined') return;
 
@@ -325,10 +557,6 @@ function upsertMetaTag(
   target.content = content;
 }
 
-/**
- * Synchronizes document.title, <meta name="description">, <link rel="canonical">,
- * and OpenGraph / Twitter card metadata cleanly on every route transition.
- */
 export function syncPageHeadMetadata({
   title,
   description,
@@ -367,4 +595,3 @@ export function syncPageHeadMetadata({
   upsertMetaTag('name', 'twitter:title', title);
   upsertMetaTag('name', 'twitter:description', description);
 }
-
