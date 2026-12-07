@@ -33,7 +33,7 @@ export const INSIGHTS_ARTICLES_DATA: InsightArticle[] = [
       {
         heading: 'What should you check first before trying to remove a Reddit post?',
         paragraphs: [
-          'Start by saving a clean link to the exact thread or specific comment and noting which claims are actually harmful. Reddit does not remove posts simply because they are unflattering, so separating opinions from rule-breaking facts determines whether a removal request has a real chance.',
+          'Start by saving a clean link to the exact thread or specific comment and noting which claims are actually harmful. Reddit does not remove posts simply because they are unflattering, so separating opinions from rule breaking facts determines whether a removal request has a real chance.',
           'Review whether the post exposes private personal details, impersonates you or your business, threatens or harasses individuals, infringes copyright or trademarks, or states false facts presented as truth. You can also review our [Eligibility & Ethics Policy](/eligibility) before taking action.',
         ],
       },
@@ -66,7 +66,7 @@ export const INSIGHTS_ARTICLES_DATA: InsightArticle[] = [
       {
         label: 'Reddit Official Report Form',
         url: 'https://www.reddit.com/report',
-        note: 'Self-service reporting portal for content policy violations',
+        note: 'Self service reporting portal for content policy violations',
       },
       {
         label: 'Reddit Help Center',
@@ -93,7 +93,7 @@ export const INSIGHTS_ARTICLES_DATA: InsightArticle[] = [
     subheadline:
       'Understand the boundary between enforceable Reddit Rules and legal violations on one side, and protected opinions or negative reviews on the other.',
     quickAnswer:
-      'Posts qualify for removal when they violate Reddit sitewide Rules or law: doxxing and private contact details, impersonation, targeted harassment or threats, non-consensual intimate media, copyright or trademark infringement, and certain unlawful defamation. Honest customer reviews and negative opinions usually do not qualify and are declined.',
+      'Posts qualify for removal when they violate Reddit sitewide Rules or law: doxxing and private contact details, impersonation, targeted harassment or threats, nonconsensual intimate media, copyright or trademark infringement, and certain unlawful defamation. Honest customer reviews and negative opinions usually do not qualify and are declined.',
     publishedDate: BUSINESS_CONFIG.lastUpdatedDisplay,
     publishedDateIso: BUSINESS_CONFIG.lastUpdatedIso,
     updatedDate: BUSINESS_CONFIG.lastUpdatedDisplay,
@@ -101,7 +101,7 @@ export const INSIGHTS_ARTICLES_DATA: InsightArticle[] = [
     readTime: '6 Min Read',
     tags: ['Reddit Policy'],
     executiveSummary:
-      'Reddit removes content that breaks sitewide rules or applicable law such as privacy leaks, harassment, impersonation, non-consensual media, and IP infringement, while leaving lawful opinions intact.',
+      'Reddit removes content that breaks sitewide rules or applicable law such as privacy leaks, harassment, impersonation, nonconsensual media, and IP infringement, while leaving lawful opinions intact.',
     sections: [
       {
         heading: 'Which Reddit policy and legal issues commonly support a removal request?',
@@ -112,12 +112,12 @@ export const INSIGHTS_ARTICLES_DATA: InsightArticle[] = [
           {
             title: 'Doxxing & Private Info (Rule 3)',
             detail:
-              'Home addresses, private phone numbers, confidential IDs, or non-public personal data shared to expose an individual.',
+              'Home addresses, private phone numbers, confidential IDs, or private personal data shared to expose an individual.',
           },
           {
             title: 'Targeted Harassment (Rule 1)',
             detail:
-              'Direct threats, intimidation, encouraging real-world harm, or repeated targeted abuse against people.',
+              'Direct threats, intimidation, encouraging real world harm, or repeated targeted abuse against people.',
           },
           {
             title: 'Impersonation (Rule 5)',
@@ -125,7 +125,7 @@ export const INSIGHTS_ARTICLES_DATA: InsightArticle[] = [
               'Accounts or posts deceptively pretending to represent a real person, executive, or brand to mislead users.',
           },
           {
-            title: 'Copyright, Trademark & Non-Consensual Content',
+            title: 'Copyright, Trademark & Nonconsensual Content',
             detail:
               'DMCA copyright notices, brand trademark misuse, or private media shared without consent.',
           },
@@ -153,7 +153,7 @@ export const INSIGHTS_ARTICLES_DATA: InsightArticle[] = [
     ],
     faqs: [
       {
-        q: 'What if a post combines one rule-breaking comment with an otherwise normal discussion?',
+        q: 'What if a post combines one rule breaking comment with an otherwise normal discussion?',
         a: 'In that case, you can focus the request on removing the specific violating comment rather than the entire thread.',
       },
       {
@@ -183,8 +183,8 @@ export const INSIGHTS_ARTICLES_DATA: InsightArticle[] = [
       {
         heading: 'Why does Reddit removal timing vary from case to case?',
         paragraphs: [
-          'Only Reddit controls internal ticket queues. Straightforward violations with unambiguous evidence, such as exposed personal contact details or valid DMCA copyright notices, typically receive faster decisions than nuanced multi-comment disputes.',
-          'Providing complete URLs, clear policy citations, and factual context during the first submission reduces unnecessary back-and-forth delays.',
+          'Only Reddit controls internal ticket queues. Straightforward violations with unambiguous evidence, such as exposed personal contact details or valid DMCA copyright notices, typically receive faster decisions than nuanced multiple comment disputes.',
+          'Providing complete URLs, clear policy citations, and factual context during the first submission reduces unnecessary back and forth delays.',
         ],
       },
       {
@@ -246,7 +246,7 @@ export const INSIGHTS_ARTICLES_DATA: InsightArticle[] = [
         heading: 'How can you request a faster Google search update after removal?',
         paragraphs: [
           'Once the Reddit post or comment is visibly removed on Reddit itself, anyone can submit the URL to Google’s public Remove Outdated Content tool. When Google confirms the live page no longer contains the old text, it updates or drops the snippet on its own schedule.',
-          'When PostWipe handles an eligible removal, we submit these Outdated Content refresh requests once source removal is confirmed. However, search engine recrawl and AI answer update timing remains up to Google and third-party providers and is not guaranteed.',
+          'When PostWipe handles an eligible removal, we submit these Outdated Content refresh requests once source removal is confirmed. However, search engine recrawl and AI answer update timing remains up to Google and third party providers and is not guaranteed.',
         ],
       },
     ],
@@ -265,7 +265,7 @@ export const INSIGHTS_ARTICLES_DATA: InsightArticle[] = [
     faqs: [
       {
         q: 'Can you remove a Google search result while the Reddit post is still live and unchanged?',
-        a: 'Usually no, unless the page meets strict legal removal criteria under local law (such as personal doxxing or court-ordered defamation). Otherwise, Google keeps indexing public live pages until the source changes.',
+        a: 'Usually no, unless the page meets strict legal removal criteria under local law (such as personal doxxing or court ordered defamation). Otherwise, Google keeps indexing public live pages until the source changes.',
       },
       {
         q: 'Does PostWipe control ChatGPT or Perplexity indexes?',
@@ -277,11 +277,11 @@ export const INSIGHTS_ARTICLES_DATA: InsightArticle[] = [
     id: 'guide-05',
     slug: 'how-escrow-works-for-pay-on-success-services',
     publicationType: 'Escrow Guide',
-    title: 'How escrow works for pay-on-success services',
+    title: 'How escrow works for pay on success services',
     subheadline:
       'A clear explanation of how Escrow.com protects buyers hiring a content removal service, what triggers payment release, and what happens if removal does not occur.',
     quickAnswer:
-      'In a pay-on-success escrow transaction, you deposit the agreed fee with Escrow.com, an independent licensed escrow service, instead of paying the agency upfront. Funds remain held while the work is performed. You release payment only after verifying the agreed target post is removed, or funds return under Escrow.com rules.',
+      'In a pay on success escrow transaction, you deposit the agreed fee with Escrow.com, an independent licensed escrow service, instead of paying the agency upfront. Funds remain held while the work is performed. You release payment only after verifying the agreed target post is removed, or funds return under Escrow.com rules.',
     publishedDate: BUSINESS_CONFIG.lastUpdatedDisplay,
     publishedDateIso: BUSINESS_CONFIG.lastUpdatedIso,
     updatedDate: BUSINESS_CONFIG.lastUpdatedDisplay,
@@ -294,7 +294,7 @@ export const INSIGHTS_ARTICLES_DATA: InsightArticle[] = [
       {
         heading: 'Why use Escrow.com instead of paying upfront invoices or retainers?',
         paragraphs: [
-          'Traditional online reputation agencies often require multi-month retainers paid upfront regardless of whether a Reddit thread moves or gets removed. With independent escrow, incentives stay aligned around a measurable written deliverable.',
+          'Traditional online reputation agencies often require multimonth retainers paid upfront regardless of whether a Reddit thread moves or gets removed. With independent escrow, incentives stay aligned around a measurable written deliverable.',
           'Because Escrow.com holds the funds neutrally, PostWipe knows the budget is committed for an eligible case while you know money is not released without proof of delivery.',
         ],
       },

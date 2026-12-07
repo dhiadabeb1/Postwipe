@@ -1,33 +1,44 @@
 # PostWipe
 
-> PostWipe (https://postwipe.com) is an independent content removal assistance service focused primarily on eligible Reddit posts and comments. We review submitted URLs against platform rules and applicable law, file structured requests through official reporting and legal channels, and settle engagements on a pay-on-success basis via Escrow.com (starting from $300 for single-comment scopes). Outcomes depend on third-party platforms and search engines and are not guaranteed.
+> PostWipe (https://postwipe.com) is an independent online content removal and search deindexing assistance service focused primarily on eligible Reddit posts and comments, with secondary support for negative news articles and policy violating reviews. We review submitted URLs against platform rules and applicable law, submit structured requests through official reporting and legal channels, and settle engagements on a pay on success basis via Escrow.com (starting from $300 for single comment scopes). Outcomes depend on third party platforms and search engines and are not guaranteed.
 
 ## Eligibility & Ethics
-- **What we accept**: Content that appears to violate Reddit Rules or applicable law, such as doxxing or personal identifying information, impersonation, targeted harassment, non-consensual intimate or private media, copyright or trademark infringement, or actionable defamation.
-- **What we decline**: We do not remove truthful customer reviews or legitimate public criticism, and we decline non-violating links during our free initial review.
+- **What we accept**: Content that appears to violate Reddit Rules or applicable law, such as doxxing or personal identifying information, impersonation, targeted harassment, nonconsensual intimate or private media, copyright or trademark infringement, or actionable defamation.
+- **What we decline**: We do not remove truthful customer reviews or legitimate public criticism, and we decline compliant links during our free initial review.
 - [Eligibility & Ethics Policy](https://postwipe.com/eligibility): Full list of accepted grounds, declined request types, and independent status notice.
 
-## Pay-on-Success & Escrow.com Terms
-- **Free Initial Audit**: Submit a Reddit URL and email for an initial eligibility review (usually within 24 hours) at no cost.
-- **Third-Party Escrow**: Fixed quotes start from $300 (single-comment scopes) and vary by thread complexity. Client funds are deposited into Escrow.com and released only after the agreed target outcome is verified. If removal does not occur within the agreed timeframe, the deposit is returned under Escrow.com terms.
-- [Refund & Escrow.com Policy](https://postwipe.com/escrow-policy): How Escrow.com holds funds, defines success, and handles non-removal returns.
+## Pay on Success & Escrow.com Terms
+- **Free Initial Audit**: Submit a Reddit or article URL and email for an initial eligibility review (usually within 24 hours) at no cost.
+- **Third Party Escrow**: Fixed quotes start from $300 (single comment scopes) and vary by thread complexity. Client funds are deposited into Escrow.com and released only after the agreed target outcome is verified. Standard Escrow.com transaction fees are paid by the buyer unless otherwise agreed in writing prior to funding. If removal does not occur within the agreed timeframe, the deposit is returned under Escrow.com terms.
+- [Refund & Escrow.com Policy](https://postwipe.com/escrow-policy): How Escrow.com holds funds, defines success, and handles failed removal returns.
 
-## Core Pages & Services
+## Core Services & Interactive Tool
 - [Reddit Post & Comment Removal](https://postwipe.com/): Primary service submitting eligible Reddit posts and comments through official Reddit reporting and legal channels, plus Google Outdated Content Removal filings after source deletion.
-- [News & Media Article Removal Help](https://postwipe.com/news-removal): Publisher correction, privacy, and takedown outreach for eligible online articles via Escrow.com.
-- [Review Reporting & Reputation Support](https://postwipe.com/reviews): Policy-violation reporting for fake or conflict-of-interest reviews on third-party platforms via Escrow.com.
-- [About & Contact](https://postwipe.com/about): Operating principles, independence statement, and support desk contact information.
-- [Terms of Service](https://postwipe.com/terms) | [Privacy Policy](https://postwipe.com/privacy)
+- [Free Link & Deindex Audit Checker](https://postwipe.com/audit-checker): Browser-based tool that classifies a Reddit or news URL, checks live accessibility where network rules allow, generates Google `site:` and exact phrase search checks, and prefills the free quote form.
+- [News & Media Article Removal Help](https://postwipe.com/news-removal): Publisher correction, privacy, and takedown outreach plus Google refresh assistance for eligible online articles via Escrow.com.
+- [Review Reporting & Reputation Support](https://postwipe.com/reviews): Policy violation reporting for fake or conflict of interest reviews on third party platforms via Escrow.com.
 
-## Q&A Guides
-- [All Guides](https://postwipe.com/insights)
+## Specialized Landing Guides
+- [Remove a Reddit Post from Google Search](https://postwipe.com/remove-reddit-post-from-google): Source deletion filings paired with Google Outdated Content refresh requests.
+- [Remove Defamatory Reddit Comments](https://postwipe.com/remove-reddit-comment-defamation): Comment level policy reporting and factual documentation workflows.
+- [Suppress Negative News Articles](https://postwipe.com/suppress-negative-news-articles): Ethical publisher outreach and legitimate positive authority building.
+- [Google Search Deindexing Service](https://postwipe.com/google-search-deindexing-service): Removing stale cached snippets after source pages return 404/410 or noindex.
+- [Online Reputation Management via Escrow.com](https://postwipe.com/online-reputation-management-escrow): How milestone based Escrow.com settlements eliminate upfront agency retainers.
+
+## Blog & Q&A Guides
+- [PostWipe Blog](https://postwipe.com/blog)
+- [How Much Does It Cost to Remove a Reddit Post?](https://postwipe.com/blog/how-much-does-it-cost-to-remove-a-reddit-post)
+- [How Long Does Google Take to Deindex a Deleted Reddit Thread?](https://postwipe.com/blog/how-long-does-google-take-to-deindex-deleted-reddit-thread)
+- [Using Escrow for Online Reputation Management](https://postwipe.com/blog/using-escrow-for-online-reputation-management)
+- [All Q&A Guides](https://postwipe.com/insights)
 - [How to remove a Reddit post about you](https://postwipe.com/insights/how-to-remove-a-reddit-post-about-you)
 - [What Reddit content policy violations qualify for removal](https://postwipe.com/insights/what-reddit-content-policy-violations-qualify-for-removal)
 - [How long does Reddit removal take](https://postwipe.com/insights/how-long-does-reddit-removal-take)
 - [Reddit post vs Google search result: what is the difference](https://postwipe.com/insights/reddit-post-vs-google-search-result-difference)
-- [How escrow works for pay-on-success services](https://postwipe.com/insights/how-escrow-works-for-pay-on-success-services)
+- [How escrow works for pay on success services](https://postwipe.com/insights/how-escrow-works-for-pay-on-success-services)
 
-## Contact & Full Reference
+## Legal, Policies & Contact
+- [About & Contact](https://postwipe.com/about) | [Terms of Service](https://postwipe.com/terms) | [Privacy Policy](https://postwipe.com/privacy)
 - **Extended AI Context**: https://postwipe.com/llms-full.txt
 - **Support Email**: support@postwipe.com
 - **Free Audit Form**: https://postwipe.com/#audit-form

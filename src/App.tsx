@@ -29,8 +29,16 @@ import { AboutPage } from './components/AboutPage';
 import { NewsRemovalPage } from './components/NewsRemovalPage';
 import { EligibilityPage } from './components/EligibilityPage';
 import { LegalPoliciesPage } from './components/LegalPoliciesPage';
+import { ProgrammaticLandingPage } from './components/ProgrammaticLandingPage';
+import { AuditCheckerPage } from './components/AuditCheckerPage';
+import { BlogSectionPage } from './components/BlogSectionPage';
 import { AeoComparisonTable } from './components/AeoBlogPostTemplate';
 import { INSIGHTS_ARTICLES_META } from './data/insightsMeta';
+import { BLOG_ARTICLES_DATA } from './data/blogArticles';
+import {
+  PROGRAMMATIC_LANDING_PAGES,
+  type ProgrammaticLandingSlug,
+} from './data/programmaticPages';
 import { BUSINESS_CONFIG } from './config/business';
 import { buildDirectEmailUrl } from './services/formSubmission';
 import {
@@ -43,7 +51,9 @@ import {
   type AppPageRoute,
   ROUTE_SEO,
   INSIGHTS_INDEX_SEO,
+  BLOG_INDEX_SEO,
   GUIDE_SEO_OVERRIDES,
+  BLOG_SEO_OVERRIDES,
   HOMEPAGE_FIVE_FAQS,
   buildHomepageSchema,
   buildAboutPageSchema,
@@ -51,6 +61,9 @@ import {
   buildArticlePageSchema,
   buildServicePageSchema,
   buildInsightsIndexSchema,
+  buildBlogIndexSchema,
+  buildAuditCheckerSchema,
+  buildProgrammaticLandingSchema,
   syncJsonLdSchema,
   syncPageHeadMetadata,
 } from './utils/seoSchema';
@@ -68,43 +81,163 @@ interface RouteResolution {
   page: AppPageRoute;
   articleId: string;
   hasSlug: boolean;
+  blogSlug: string;
+  hasBlogSlug: boolean;
 }
 
 export function resolveRouteFromLocation(pathname: string, hash = ''): RouteResolution {
-  const path = pathname.toLowerCase();
+  const path =
+    pathname
+      .toLowerCase()
+      .replace(/\/+$/, '')
+      .replace(/\.html$/, '') || '/';
   const cleanHash = hash.toLowerCase();
 
+  if (path === '/audit-checker') {
+    return {
+      page: 'audit-checker',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
+  }
+  if (path === '/remove-reddit-post-from-google') {
+    return {
+      page: 'remove-reddit-post-from-google',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
+  }
+  if (path === '/remove-reddit-comment-defamation') {
+    return {
+      page: 'remove-reddit-comment-defamation',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
+  }
+  if (path === '/suppress-negative-news-articles') {
+    return {
+      page: 'suppress-negative-news-articles',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
+  }
+  if (path === '/google-search-deindexing-service') {
+    return {
+      page: 'google-search-deindexing-service',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
+  }
+  if (path === '/online-reputation-management-escrow') {
+    return {
+      page: 'online-reputation-management-escrow',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
+  }
+  if (path.startsWith('/blog')) {
+    const matchedBlog = BLOG_ARTICLES_DATA.find((post) => path.includes(post.slug));
+    return {
+      page: 'blog',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: matchedBlog ? matchedBlog.slug : BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: Boolean(matchedBlog),
+    };
+  }
   if (path.startsWith('/eligibility')) {
-    return { page: 'eligibility', articleId: INSIGHTS_ARTICLES_META[0].id, hasSlug: false };
+    return {
+      page: 'eligibility',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
   }
   if (path.startsWith('/escrow-policy')) {
-    return { page: 'escrow', articleId: INSIGHTS_ARTICLES_META[0].id, hasSlug: false };
+    return {
+      page: 'escrow',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
   }
   if (path.startsWith('/terms')) {
-    return { page: 'terms', articleId: INSIGHTS_ARTICLES_META[0].id, hasSlug: false };
+    return {
+      page: 'terms',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
   }
   if (path.startsWith('/privacy')) {
-    return { page: 'privacy', articleId: INSIGHTS_ARTICLES_META[0].id, hasSlug: false };
+    return {
+      page: 'privacy',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
   }
   if (path.startsWith('/about') || cleanHash.includes('about')) {
-    return { page: 'about', articleId: INSIGHTS_ARTICLES_META[0].id, hasSlug: false };
+    return {
+      page: 'about',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
   }
-  if (path.startsWith('/insights') || path.startsWith('/blog') || cleanHash.includes('insights')) {
+  if (path.startsWith('/insights') || cleanHash.includes('insights')) {
     const matched = INSIGHTS_ARTICLES_META.find((art) => path.includes(art.slug));
     return {
       page: 'insights',
       articleId: matched ? matched.id : INSIGHTS_ARTICLES_META[0].id,
       hasSlug: Boolean(matched),
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
     };
   }
   if (path.startsWith('/news-removal') || cleanHash.includes('news')) {
-    return { page: 'news', articleId: INSIGHTS_ARTICLES_META[0].id, hasSlug: false };
+    return {
+      page: 'news',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
   }
   if (path.startsWith('/reviews') || cleanHash.includes('review')) {
-    return { page: 'reviews', articleId: INSIGHTS_ARTICLES_META[0].id, hasSlug: false };
+    return {
+      page: 'reviews',
+      articleId: INSIGHTS_ARTICLES_META[0].id,
+      hasSlug: false,
+      blogSlug: BLOG_ARTICLES_DATA[0].slug,
+      hasBlogSlug: false,
+    };
   }
 
-  return { page: 'reddit', articleId: INSIGHTS_ARTICLES_META[0].id, hasSlug: false };
+  return {
+    page: 'reddit',
+    articleId: INSIGHTS_ARTICLES_META[0].id,
+    hasSlug: false,
+    blogSlug: BLOG_ARTICLES_DATA[0].slug,
+    hasBlogSlug: false,
+  };
 }
 
 export function App({ initialPath }: { initialPath?: string }) {
@@ -181,6 +314,8 @@ export function App({ initialPath }: { initialPath?: string }) {
   const [activePage, setActivePage] = useState<AppPageRoute>(initialResolution.page);
   const [selectedInsightId, setSelectedInsightId] = useState<string>(initialResolution.articleId);
   const [hasInsightSlug, setHasInsightSlug] = useState<boolean>(initialResolution.hasSlug);
+  const [selectedBlogSlug, setSelectedBlogSlug] = useState<string>(initialResolution.blogSlug);
+  const [hasBlogSlug, setHasBlogSlug] = useState<boolean>(initialResolution.hasBlogSlug);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -188,6 +323,8 @@ export function App({ initialPath }: { initialPath?: string }) {
       setActivePage(next.page);
       setSelectedInsightId(next.articleId);
       setHasInsightSlug(next.hasSlug);
+      setSelectedBlogSlug(next.blogSlug);
+      setHasBlogSlug(next.hasBlogSlug);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -200,12 +337,23 @@ export function App({ initialPath }: { initialPath?: string }) {
   ) => {
     setActivePage(page);
     setHasInsightSlug(page === 'insights' && Boolean(articleSlug));
+    if (page === 'blog') {
+      setHasBlogSlug(Boolean(articleSlug));
+      if (articleSlug) {
+        setSelectedBlogSlug(articleSlug);
+      }
+    } else {
+      setHasBlogSlug(false);
+    }
+
     if (typeof window !== 'undefined') {
       const basePath =
         page === 'reddit'
           ? '/'
           : page === 'insights'
           ? `/insights${articleSlug ? `/${articleSlug}` : ''}`
+          : page === 'blog'
+          ? `/blog${articleSlug ? `/${articleSlug}` : ''}`
           : ROUTE_SEO[page].path;
       const newUrl = `${basePath}${targetHash ? targetHash : ''}`;
       try {
@@ -226,10 +374,67 @@ export function App({ initialPath }: { initialPath?: string }) {
     }
   };
 
+  const handleNavigateHref = (href: string) => {
+    const [rawPath, hashPart] = href.split('#');
+    const clean = rawPath.replace(/\.html$/, '') || '/';
+    const targetHash = hashPart ? `#${hashPart}` : undefined;
+    if (clean.startsWith('/blog')) {
+      const matched = BLOG_ARTICLES_DATA.find((b) => clean.includes(b.slug));
+      switchPage('blog', targetHash, matched ? matched.slug : undefined);
+    } else if (clean.startsWith('/insights')) {
+      const matched = INSIGHTS_ARTICLES_META.find((art) => clean.includes(art.slug));
+      if (matched) setSelectedInsightId(matched.id);
+      switchPage('insights', targetHash, matched ? matched.slug : undefined);
+    } else if (clean.startsWith('/audit-checker')) {
+      switchPage('audit-checker', targetHash);
+    } else if (clean.startsWith('/remove-reddit-post-from-google')) {
+      switchPage('remove-reddit-post-from-google', targetHash);
+    } else if (clean.startsWith('/remove-reddit-comment-defamation')) {
+      switchPage('remove-reddit-comment-defamation', targetHash);
+    } else if (clean.startsWith('/suppress-negative-news-articles')) {
+      switchPage('suppress-negative-news-articles', targetHash);
+    } else if (clean.startsWith('/google-search-deindexing-service')) {
+      switchPage('google-search-deindexing-service', targetHash);
+    } else if (clean.startsWith('/online-reputation-management-escrow')) {
+      switchPage('online-reputation-management-escrow', targetHash);
+    } else if (clean.startsWith('/news-removal')) {
+      switchPage('news', targetHash);
+    } else if (clean.startsWith('/reviews')) {
+      switchPage('reviews', targetHash);
+    } else if (clean.startsWith('/about')) {
+      switchPage('about', targetHash);
+    } else if (clean.startsWith('/eligibility')) {
+      switchPage('eligibility', targetHash);
+    } else if (clean.startsWith('/escrow-policy')) {
+      switchPage('escrow', targetHash);
+    } else if (clean.startsWith('/terms')) {
+      switchPage('terms', targetHash);
+    } else if (clean.startsWith('/privacy')) {
+      switchPage('privacy', targetHash);
+    } else {
+      switchPage('reddit', targetHash);
+    }
+  };
+
   useEffect(() => {
     if (activePage === 'about') {
       syncPageHeadMetadata(ROUTE_SEO.about);
       syncJsonLdSchema(buildAboutPageSchema());
+    } else if (activePage === 'audit-checker') {
+      syncPageHeadMetadata(ROUTE_SEO['audit-checker']);
+      syncJsonLdSchema(buildAuditCheckerSchema());
+    } else if (
+      activePage === 'remove-reddit-post-from-google' ||
+      activePage === 'remove-reddit-comment-defamation' ||
+      activePage === 'suppress-negative-news-articles' ||
+      activePage === 'google-search-deindexing-service' ||
+      activePage === 'online-reputation-management-escrow'
+    ) {
+      const pageData = PROGRAMMATIC_LANDING_PAGES[activePage];
+      syncPageHeadMetadata(ROUTE_SEO[activePage]);
+      syncJsonLdSchema(
+        buildProgrammaticLandingSchema(activePage, pageData.serviceType, pageData.faqs)
+      );
     } else if (activePage === 'eligibility') {
       syncPageHeadMetadata(ROUTE_SEO.eligibility);
       syncJsonLdSchema(buildStaticWebPageSchema('eligibility', 'Eligibility & Ethics Policy'));
@@ -242,6 +447,22 @@ export function App({ initialPath }: { initialPath?: string }) {
     } else if (activePage === 'privacy') {
       syncPageHeadMetadata(ROUTE_SEO.privacy);
       syncJsonLdSchema(buildStaticWebPageSchema('privacy', 'Privacy Policy'));
+    } else if (activePage === 'blog') {
+      const activeBlogPost =
+        BLOG_ARTICLES_DATA.find((post) => post.slug === selectedBlogSlug) || BLOG_ARTICLES_DATA[0];
+      if (hasBlogSlug) {
+        const override = BLOG_SEO_OVERRIDES[activeBlogPost.slug];
+        syncPageHeadMetadata({
+          title: override?.title || `${activeBlogPost.title} | PostWipe`,
+          description: override?.description || activeBlogPost.executiveSummary,
+          canonicalUrl: `https://postwipe.com/blog/${activeBlogPost.slug}`,
+          ogType: 'article',
+        });
+        syncJsonLdSchema(buildArticlePageSchema(activeBlogPost, 'blog'));
+      } else {
+        syncPageHeadMetadata(BLOG_INDEX_SEO);
+        syncJsonLdSchema(buildBlogIndexSchema());
+      }
     } else if (activePage === 'insights') {
       const activeArticle =
         INSIGHTS_ARTICLES_META.find((art) => art.id === selectedInsightId) ||
@@ -254,7 +475,7 @@ export function App({ initialPath }: { initialPath?: string }) {
           canonicalUrl: `https://postwipe.com/insights/${activeArticle.slug}`,
           ogType: 'article',
         });
-        syncJsonLdSchema(buildArticlePageSchema(activeArticle));
+        syncJsonLdSchema(buildArticlePageSchema(activeArticle, 'insights'));
       } else {
         syncPageHeadMetadata(INSIGHTS_INDEX_SEO);
         syncJsonLdSchema(buildInsightsIndexSchema());
@@ -269,7 +490,7 @@ export function App({ initialPath }: { initialPath?: string }) {
       syncPageHeadMetadata(ROUTE_SEO.reddit);
       syncJsonLdSchema(buildHomepageSchema());
     }
-  }, [activePage, selectedInsightId, hasInsightSlug]);
+  }, [activePage, selectedInsightId, hasInsightSlug, selectedBlogSlug, hasBlogSlug]);
 
   const [isCallModalOpen, setIsCallModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -384,8 +605,15 @@ export function App({ initialPath }: { initialPath?: string }) {
                 onClick={() =>
                   setOpenNavDropdown(openNavDropdown === 'solutions' ? null : 'solutions')
                 }
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg transition-all cursor-pointer min-h-[42px] whitespace-nowrap ${
-                  activePage === 'reddit' || activePage === 'news' || activePage === 'reviews'
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg transition-all cursor-pointer min-h-[42px] whitespace-nowrap shrink-0 ${
+                  activePage === 'reddit' ||
+                  activePage === 'news' ||
+                  activePage === 'reviews' ||
+                  activePage === 'remove-reddit-post-from-google' ||
+                  activePage === 'remove-reddit-comment-defamation' ||
+                  activePage === 'suppress-negative-news-articles' ||
+                  activePage === 'google-search-deindexing-service' ||
+                  activePage === 'online-reputation-management-escrow'
                     ? 'text-white bg-slate-800/90 border border-slate-700/60'
                     : 'hover:text-white hover:bg-slate-800/50'
                 }`}
@@ -411,6 +639,22 @@ export function App({ initialPath }: { initialPath?: string }) {
               )}
             </div>
 
+            <a
+              href="/audit-checker"
+              onClick={(e) => {
+                e.preventDefault();
+                setOpenNavDropdown(null);
+                switchPage('audit-checker');
+              }}
+              className={`px-3 py-2 rounded-lg transition-all cursor-pointer min-h-[42px] inline-flex items-center whitespace-nowrap shrink-0 ${
+                activePage === 'audit-checker'
+                  ? 'text-blue-400 bg-blue-950/60 font-bold border border-blue-500/30'
+                  : 'hover:text-white hover:bg-slate-800/50'
+              }`}
+            >
+              Audit Checker
+            </a>
+
             <div
               className="relative"
               onMouseEnter={() => setOpenNavDropdown('protocol')}
@@ -420,13 +664,13 @@ export function App({ initialPath }: { initialPath?: string }) {
                 onClick={() =>
                   setOpenNavDropdown(openNavDropdown === 'protocol' ? null : 'protocol')
                 }
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg transition-all cursor-pointer min-h-[42px] whitespace-nowrap ${
-                  activePage === 'eligibility' || activePage === 'escrow'
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg transition-all cursor-pointer min-h-[42px] whitespace-nowrap shrink-0 ${
+                  activePage === 'eligibility' || activePage === 'escrow' || activePage === 'insights'
                     ? 'text-white bg-slate-800/90 border border-slate-700/60'
                     : 'hover:text-white hover:bg-slate-800/50'
                 }`}
               >
-                <span>Eligibility &amp; Escrow</span>
+                <span>Escrow &amp; Rules</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
                     openNavDropdown === 'protocol' ? 'rotate-180 text-blue-400' : ''
@@ -448,19 +692,19 @@ export function App({ initialPath }: { initialPath?: string }) {
             </div>
 
             <a
-              href="/insights"
+              href="/blog"
               onClick={(e) => {
                 e.preventDefault();
                 setOpenNavDropdown(null);
-                switchPage('insights');
+                switchPage('blog');
               }}
-              className={`px-3.5 py-2 rounded-lg transition-all cursor-pointer min-h-[42px] inline-flex items-center whitespace-nowrap ${
-                activePage === 'insights'
+              className={`px-3 py-2 rounded-lg transition-all cursor-pointer min-h-[42px] inline-flex items-center whitespace-nowrap shrink-0 ${
+                activePage === 'blog'
                   ? 'text-blue-400 bg-blue-950/60 font-bold border border-blue-500/30'
                   : 'hover:text-white hover:bg-slate-800/50'
               }`}
             >
-              Guides
+              Blog
             </a>
 
             <a
@@ -470,13 +714,13 @@ export function App({ initialPath }: { initialPath?: string }) {
                 setOpenNavDropdown(null);
                 switchPage('about');
               }}
-              className={`px-3.5 py-2 rounded-lg transition-all cursor-pointer min-h-[42px] inline-flex items-center whitespace-nowrap ${
+              className={`px-3 py-2 rounded-lg transition-all cursor-pointer min-h-[42px] inline-flex items-center whitespace-nowrap shrink-0 ${
                 activePage === 'about'
                   ? 'text-blue-400 bg-blue-950/60 font-bold border border-blue-500/30'
                   : 'hover:text-white hover:bg-slate-800/50'
               }`}
             >
-              About &amp; Contact
+              About
             </a>
           </nav>
 
@@ -534,7 +778,7 @@ export function App({ initialPath }: { initialPath?: string }) {
                   </div>
 
                   <h1 className="font-display text-[36px] sm:text-[48px] lg:text-[54px] font-extrabold text-white tracking-tight leading-[1.05] mb-6">
-                    Removal Support for Policy-Violating <span className="pw-hl">Reddit Posts</span> via Escrow.com.
+                    Removal Support for Policy Violating <span className="pw-hl">Reddit Posts</span> via Escrow.com.
                   </h1>
 
                   <div className="space-y-3.5 text-[16px] sm:text-[17.5px] text-slate-300 leading-relaxed max-w-2xl mb-8">
@@ -542,7 +786,7 @@ export function App({ initialPath }: { initialPath?: string }) {
                       When a Reddit post or comment violates Reddit&apos;s Content Policy or applicable law, we submit documented removal requests through <strong className="text-white font-semibold">Reddit&apos;s official reporting and legal channels</strong> rather than arguing with commenters or volunteer moderators.
                     </p>
                     <p>
-                      <strong className="text-white font-semibold">Pay-on-success via Escrow.com ({BUSINESS_CONFIG.startingPrice}):</strong> no upfront fee paid directly to us. Once source content is removed, we can submit Google Outdated Content Removal requests. Outcomes depend on Reddit and search engines and are not guaranteed.
+                      <strong className="text-white font-semibold">Pay on success via Escrow.com ({BUSINESS_CONFIG.startingPrice}):</strong> no upfront fee paid directly to us. Once source content is removed, we can submit Google Outdated Content Removal requests. Outcomes depend on Reddit and search engines and are not guaranteed.
                     </p>
                   </div>
 
@@ -587,7 +831,7 @@ export function App({ initialPath }: { initialPath?: string }) {
                       <div>
                         <div className="text-[13px] font-bold text-white">Escrow.com Protection</div>
                         <p className="text-[11.5px] text-slate-400 leading-snug mt-0.5">
-                          No upfront payment to PostWipe; third-party escrow holds funds.
+                          No upfront payment to PostWipe; third party escrow holds funds.
                         </p>
                       </div>
                     </div>
@@ -692,7 +936,7 @@ export function App({ initialPath }: { initialPath?: string }) {
                               Illustrative Sample Post Involving Doxxing / Impersonation
                             </p>
                             <p className="text-xs text-rose-300">
-                              Example URL with private employee details or policy-violating impersonation
+                              Example URL with private employee details or policy violating impersonation
                             </p>
                           </div>
                         )}
@@ -712,7 +956,7 @@ export function App({ initialPath }: { initialPath?: string }) {
                         <div className="flex items-center justify-between py-1.5 border-b border-slate-800">
                           <span className="text-slate-300 font-medium flex items-center gap-2">
                             <Globe className="w-3.5 h-3.5 text-[#60A5FA]" />
-                            Google Search Follow-Up
+                            Google Search Follow Up
                           </span>
                           <span className="font-mono text-[11px] text-slate-300 font-semibold">
                             {previewMode === 'after' ? 'Outdated Content Request Filed' : 'Pending Source'}
@@ -748,7 +992,7 @@ export function App({ initialPath }: { initialPath?: string }) {
                     We Only Accept Violations of Reddit Content Policy or Law
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Accepted grounds include <strong className="text-white">doxxing/personal info, impersonation, targeted harassment, actionable defamation, non-consensual content, and copyright/trademark infringement</strong>. We do <strong className="text-white">not</strong> remove truthful customer reviews or legitimate criticism, and we decline those submissions during screening.
+                    Accepted grounds include <strong className="text-white">doxxing/personal info, impersonation, targeted harassment, actionable defamation, nonconsensual content, and copyright/trademark infringement</strong>. We do <strong className="text-white">not</strong> remove truthful customer reviews or legitimate criticism, and we decline those submissions during screening.
                   </p>
                 </div>
                 <a
@@ -790,7 +1034,7 @@ export function App({ initialPath }: { initialPath?: string }) {
                     High Visibility in Branded Searches
                   </h3>
                   <p className="text-slate-300 text-sm leading-relaxed">
-                    Google routinely surfaces Reddit threads in search results for brand or founder names, meaning burying a live rule-breaking post with blog articles often fails to fix the problem.
+                    Google routinely surfaces Reddit threads in search results for brand or founder names, meaning burying a live rule breaking post with blog articles often fails to fix the problem.
                   </p>
                 </div>
 
@@ -811,10 +1055,10 @@ export function App({ initialPath }: { initialPath?: string }) {
                     <Globe className="w-5 h-5" />
                   </div>
                   <h3 className="font-display text-xl font-bold text-white mb-3">
-                    Post-Removal Google Refresh Requests
+                    Post Removal Google Refresh Requests
                   </h3>
                   <p className="text-slate-300 text-sm leading-relaxed">
-                    Once source content is removed on Reddit, we submit Google&apos;s Outdated Content Removal / refresh requests. Search engine and AI answer updates depend on third-party recrawling and are not guaranteed.
+                    Once source content is removed on Reddit, we submit Google&apos;s Outdated Content Removal / refresh requests. Search engine and AI answer updates depend on third party recrawling and are not guaranteed.
                   </p>
                 </div>
               </div>
@@ -855,7 +1099,7 @@ export function App({ initialPath }: { initialPath?: string }) {
                       Single Comment or Specific Reply
                     </h3>
                     <p className="text-slate-300 text-sm leading-relaxed mb-6">
-                      Used when a Reddit post itself is benign and only specific policy-violating replies contain private information, harassment, impersonation, or actionable falsehoods.
+                      Used when a Reddit post itself is benign and only specific policy violating replies contain private information, harassment, impersonation, or actionable falsehoods.
                     </p>
                   </div>
 
@@ -943,11 +1187,11 @@ export function App({ initialPath }: { initialPath?: string }) {
                     </li>
                     <li className="flex items-start gap-2.5">
                       <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-1" />
-                      <span>Third-party Escrow.com processing fees if charged under Escrow.com terms</span>
+                      <span>Third party Escrow.com processing fees if charged under Escrow.com terms</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-1" />
-                      <span>Formal attorney-client court litigation or subpoena proceedings</span>
+                      <span>Formal attorney client court litigation or subpoena proceedings</span>
                     </li>
                   </ul>
                 </div>
@@ -963,7 +1207,7 @@ export function App({ initialPath }: { initialPath?: string }) {
                   03. ESCROW.COM PROCESS
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mb-4">
-                  How Pay-on-Success via Escrow.com Works
+                  How Pay on Success via Escrow.com Works
                 </h2>
                 <p className="text-slate-300 text-[16px]">
                   You pay no upfront fee directly to PostWipe. If removal does not succeed within the agreed timeframe, deposits are handled according to our{' '}
@@ -1003,7 +1247,7 @@ export function App({ initialPath }: { initialPath?: string }) {
                   },
                   {
                     step: 'STEP 04',
-                    time: 'Post-removal',
+                    time: 'Post removal',
                     title: 'Verification & Search Refresh',
                     desc: 'You verify the live Reddit result, we file a Google Outdated Content request when applicable, and Escrow.com releases payment.',
                   },
@@ -1446,6 +1690,41 @@ export function App({ initialPath }: { initialPath?: string }) {
           whatsAppUrl={WHATSAPP_BASE_URL}
           onNavigateRoute={(route) => switchPage(route)}
         />
+      ) : activePage === 'audit-checker' ? (
+        <AuditCheckerPage
+          onRequestQuote={(prefilledUrl) => {
+            setSubmittedCase(null);
+            setSubmitError('');
+            setUrlInput(prefilledUrl);
+            const isCommentUrl =
+              /\/comments\/[^/]+\/[^/]+\/[^/?#]+/i.test(prefilledUrl) ||
+              /\/comments\/[^/]+\/comment\/[^/?#]+/i.test(prefilledUrl) ||
+              /[?&]context=/i.test(prefilledUrl);
+            setRemovalScope(isCommentUrl ? 'comment-only' : 'full-thread');
+            switchPage('reddit', '#audit-form');
+          }}
+          onNavigatePage={(page) => switchPage(page)}
+        />
+      ) : activePage === 'remove-reddit-post-from-google' ||
+        activePage === 'remove-reddit-comment-defamation' ||
+        activePage === 'suppress-negative-news-articles' ||
+        activePage === 'google-search-deindexing-service' ||
+        activePage === 'online-reputation-management-escrow' ? (
+        <ProgrammaticLandingPage
+          key={activePage}
+          data={PROGRAMMATIC_LANDING_PAGES[activePage as ProgrammaticLandingSlug]}
+          initialUrl={urlInput}
+          onNavigatePath={handleNavigateHref}
+          onNavigatePage={(page, targetHash) => switchPage(page, targetHash)}
+        />
+      ) : activePage === 'blog' ? (
+        <BlogSectionPage
+          selectedSlug={selectedBlogSlug}
+          hasSlug={hasBlogSlug}
+          onSelectBlog={(slug) => switchPage('blog', undefined, slug)}
+          onNavigatePath={handleNavigateHref}
+          onNavigatePage={(page, targetHash) => switchPage(page, targetHash)}
+        />
       ) : activePage === 'eligibility' ? (
         <EligibilityPage
           onRequestAudit={() => switchPage('reddit', '#audit-form')}
@@ -1471,27 +1750,7 @@ export function App({ initialPath }: { initialPath?: string }) {
               }
               switchPage('reddit', '#audit-form');
             }}
-            onNavigatePath={(href) => {
-              if (href.startsWith('/news-removal')) {
-                switchPage('news');
-              } else if (href.startsWith('/reviews')) {
-                switchPage('reviews');
-              } else if (href.startsWith('/about')) {
-                switchPage('about');
-              } else if (href.startsWith('/eligibility')) {
-                switchPage('eligibility');
-              } else if (href.startsWith('/escrow-policy')) {
-                switchPage('escrow');
-              } else if (href.startsWith('/terms')) {
-                switchPage('terms');
-              } else if (href.startsWith('/privacy')) {
-                switchPage('privacy');
-              } else if (href.startsWith('/#')) {
-                switchPage('reddit', href.slice(1));
-              } else {
-                switchPage('reddit');
-              }
-            }}
+            onNavigatePath={handleNavigateHref}
           />
         </main>
       )}
@@ -1500,7 +1759,7 @@ export function App({ initialPath }: { initialPath?: string }) {
       <footer className="bg-[#050811] text-slate-400 py-14 border-t border-slate-800">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
-            <div className="lg:col-span-5 space-y-4">
+            <div className="lg:col-span-4 space-y-4">
               <a
                 href="/"
                 onClick={(e) => {
@@ -1516,7 +1775,7 @@ export function App({ initialPath }: { initialPath?: string }) {
               </a>
 
               <p className="text-xs text-slate-300 leading-relaxed">
-                PostWipe helps organizations and individuals submit documented removal requests for eligible Reddit posts, comments, articles, and policy-violating reviews through official reporting and legal channels using Escrow.com pay-on-success. Outcomes depend on platforms and search engines and are not guaranteed.
+                PostWipe helps organizations and individuals submit documented removal requests for eligible Reddit posts, comments, articles, and policy violating reviews through official reporting and legal channels using Escrow.com pay on success. Outcomes depend on platforms and search engines and are not guaranteed.
               </p>
 
               <p className="text-xs text-slate-400 font-mono">
@@ -1524,7 +1783,7 @@ export function App({ initialPath }: { initialPath?: string }) {
               </p>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs">
+            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs">
               <div className="space-y-2.5">
                 <div className="font-mono uppercase text-[11px] font-bold text-slate-300">
                   Services
@@ -1540,6 +1799,66 @@ export function App({ initialPath }: { initialPath?: string }) {
                       className="hover:text-white inline-block py-0.5"
                     >
                       Reddit Post Removal
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/remove-reddit-post-from-google"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        switchPage('remove-reddit-post-from-google');
+                      }}
+                      className="hover:text-white inline-block py-0.5"
+                    >
+                      Remove Reddit From Google
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/remove-reddit-comment-defamation"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        switchPage('remove-reddit-comment-defamation');
+                      }}
+                      className="hover:text-white inline-block py-0.5"
+                    >
+                      Remove Reddit Comments
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/google-search-deindexing-service"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        switchPage('google-search-deindexing-service');
+                      }}
+                      className="hover:text-white inline-block py-0.5"
+                    >
+                      Google Deindexing Service
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/suppress-negative-news-articles"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        switchPage('suppress-negative-news-articles');
+                      }}
+                      className="hover:text-white inline-block py-0.5"
+                    >
+                      Suppress Negative News
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/online-reputation-management-escrow"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        switchPage('online-reputation-management-escrow');
+                      }}
+                      className="hover:text-white inline-block py-0.5"
+                    >
+                      Escrow.com ORM Service
                     </a>
                   </li>
                   <li>
@@ -1571,9 +1890,73 @@ export function App({ initialPath }: { initialPath?: string }) {
 
               <div className="space-y-2.5">
                 <div className="font-mono uppercase text-[11px] font-bold text-slate-300">
-                  Resources &amp; Company
+                  Blog &amp; Tools
                 </div>
                 <ul className="space-y-2">
+                  <li>
+                    <a
+                      href="/audit-checker"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        switchPage('audit-checker');
+                      }}
+                      className="hover:text-white inline-block py-0.5 font-semibold text-[#60A5FA]"
+                    >
+                      Free Link Audit Checker
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/blog"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        switchPage('blog');
+                      }}
+                      className="hover:text-white inline-block py-0.5"
+                    >
+                      Blog Articles
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/blog/how-much-does-it-cost-to-remove-a-reddit-post"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        switchPage('blog', undefined, 'how-much-does-it-cost-to-remove-a-reddit-post');
+                      }}
+                      className="hover:text-white inline-block py-0.5"
+                    >
+                      Reddit Removal Cost Guide
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/blog/how-long-does-google-take-to-deindex-deleted-reddit-thread"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        switchPage(
+                          'blog',
+                          undefined,
+                          'how-long-does-google-take-to-deindex-deleted-reddit-thread'
+                        );
+                      }}
+                      className="hover:text-white inline-block py-0.5"
+                    >
+                      Google Deindex Timeline
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/blog/using-escrow-for-online-reputation-management"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        switchPage('blog', undefined, 'using-escrow-for-online-reputation-management');
+                      }}
+                      className="hover:text-white inline-block py-0.5"
+                    >
+                      Using Escrow for ORM
+                    </a>
+                  </li>
                   <li>
                     <a
                       href="/insights"
@@ -1598,6 +1981,14 @@ export function App({ initialPath }: { initialPath?: string }) {
                       About &amp; Contact
                     </a>
                   </li>
+                </ul>
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="font-mono uppercase text-[11px] font-bold text-slate-300">
+                  Policies &amp; Legal
+                </div>
+                <ul className="space-y-2">
                   <li>
                     <a
                       href="/#audit-form"
@@ -1610,14 +2001,6 @@ export function App({ initialPath }: { initialPath?: string }) {
                       Free Eligibility Audit
                     </a>
                   </li>
-                </ul>
-              </div>
-
-              <div className="space-y-2.5">
-                <div className="font-mono uppercase text-[11px] font-bold text-slate-300">
-                  Policies &amp; Legal
-                </div>
-                <ul className="space-y-2">
                   <li>
                     <a
                       href="/eligibility"

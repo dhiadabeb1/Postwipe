@@ -67,19 +67,19 @@ export const DEFAULT_DIY_VS_POSTWIPE_ROWS: AeoComparisonRow[] = [
   {
     criterion: 'Best suited for',
     doItYourself:
-      'Clear first-time policy violations (obvious doxxing, impersonation, or DMCA copyright) where you have time to track forms',
+      'Clear first time policy violations (obvious doxxing, impersonation, or DMCA copyright) where you have time to track forms',
     hirePostWipe:
-      'Complex policy, harassment, or legal-channel submissions where an independent review and structured dossier help',
+      'Complex policy, harassment, or legal channel submissions where an independent review and structured dossier help',
   },
   {
     criterion: 'Upfront cost',
-    doItYourself: 'Free (uses official Reddit and Google self-service forms)',
+    doItYourself: 'Free (uses official Reddit and Google self service forms)',
     hirePostWipe: `Free eligibility check; fixed quote (${BUSINESS_CONFIG.startingPrice}+) placed into Escrow.com only if you proceed`,
   },
   {
     criterion: 'Payment protection',
     doItYourself: 'No vendor involved',
-    hirePostWipe: 'Pay-on-success via Escrow.com; funds release only after agreed outcome is verified',
+    hirePostWipe: 'Pay on success via Escrow.com; funds release only after agreed outcome is verified',
   },
   {
     criterion: 'Moderator contact',
@@ -87,7 +87,7 @@ export const DEFAULT_DIY_VS_POSTWIPE_ROWS: AeoComparisonRow[] = [
     hirePostWipe: 'We do not contact volunteer subreddit moderators; we submit through Reddit official reporting and legal channels',
   },
   {
-    criterion: 'Search result follow-up',
+    criterion: 'Search result follow up',
     doItYourself: 'You submit Google Outdated Content Removal yourself after Reddit deletes the post',
     hirePostWipe: 'We submit Google Outdated Content requests after removal; recrawl timing depends on Google',
   },
@@ -123,7 +123,7 @@ export function AeoQuickAnswerBox({
 
 export function AeoComparisonTable({
   heading = 'How does doing it yourself compare with hiring PostWipe?',
-  subheading = 'An honest comparison of free self-service reporting through Reddit and Google versus paid assistance via Escrow.com.',
+  subheading = 'An honest comparison of free self service reporting through Reddit and Google versus paid assistance via Escrow.com.',
   rows = DEFAULT_DIY_VS_POSTWIPE_ROWS,
 }: {
   heading?: string;

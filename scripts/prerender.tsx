@@ -4,21 +4,29 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App';
 import { INSIGHTS_ARTICLES_META } from '../src/data/insightsMeta';
+import { BLOG_ARTICLES_DATA } from '../src/data/blogArticles';
+import { PROGRAMMATIC_LANDING_LIST } from '../src/data/programmaticPages';
 import { REVIEWS_PAGE_FAQS } from '../src/components/ReviewsPage';
 import {
   ROUTE_SEO,
   INSIGHTS_INDEX_SEO,
+  BLOG_INDEX_SEO,
   GUIDE_SEO_OVERRIDES,
+  BLOG_SEO_OVERRIDES,
   buildHomepageSchema,
   buildAboutPageSchema,
   buildStaticWebPageSchema,
   buildServicePageSchema,
   buildInsightsIndexSchema,
+  buildBlogIndexSchema,
+  buildAuditCheckerSchema,
+  buildProgrammaticLandingSchema,
   buildArticlePageSchema,
 } from '../src/utils/seoSchema';
 
 interface PrerenderTarget {
   routePath: string;
+  emitHtmlAlias?: boolean;
   title: string;
   description: string;
   canonicalUrl: string;
@@ -41,9 +49,17 @@ function escapeHtmlText(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function replaceMetaContent(html: string, attr: 'name' | 'property', key: string, content: string): string {
+function replaceMetaContent(
+  html: string,
+  attr: 'name' | 'property',
+  key: string,
+  content: string
+): string {
   const escapedContent = escapeHtmlAttr(content);
-  const regex = new RegExp(`(<meta\\s+[^>]*${attr}=["']${key}["'][^>]*content=["'])[^"']*(["'][^>]*>)`, 'i');
+  const regex = new RegExp(
+    `(<meta\\s+[^>]*${attr}=["']${key}["'][^>]*content=["'])[^"']*(["'][^>]*>)`,
+    'i'
+  );
   if (regex.test(html)) {
     return html.replace(regex, `$1${escapedContent}$2`);
   }
@@ -62,6 +78,7 @@ function buildPrerenderTargets(): PrerenderTarget[] {
     },
     {
       routePath: '/news-removal',
+      emitHtmlAlias: true,
       title: ROUTE_SEO.news.title,
       description: ROUTE_SEO.news.description,
       canonicalUrl: ROUTE_SEO.news.canonicalUrl,
@@ -70,6 +87,7 @@ function buildPrerenderTargets(): PrerenderTarget[] {
     },
     {
       routePath: '/reviews',
+      emitHtmlAlias: true,
       title: ROUTE_SEO.reviews.title,
       description: ROUTE_SEO.reviews.description,
       canonicalUrl: ROUTE_SEO.reviews.canonicalUrl,
@@ -77,7 +95,17 @@ function buildPrerenderTargets(): PrerenderTarget[] {
       schema: buildServicePageSchema('reviews', REVIEWS_PAGE_FAQS),
     },
     {
+      routePath: '/audit-checker',
+      emitHtmlAlias: true,
+      title: ROUTE_SEO['audit-checker'].title,
+      description: ROUTE_SEO['audit-checker'].description,
+      canonicalUrl: ROUTE_SEO['audit-checker'].canonicalUrl,
+      ogType: 'website',
+      schema: buildAuditCheckerSchema(),
+    },
+    {
       routePath: '/about',
+      emitHtmlAlias: true,
       title: ROUTE_SEO.about.title,
       description: ROUTE_SEO.about.description,
       canonicalUrl: ROUTE_SEO.about.canonicalUrl,
@@ -86,6 +114,7 @@ function buildPrerenderTargets(): PrerenderTarget[] {
     },
     {
       routePath: '/eligibility',
+      emitHtmlAlias: true,
       title: ROUTE_SEO.eligibility.title,
       description: ROUTE_SEO.eligibility.description,
       canonicalUrl: ROUTE_SEO.eligibility.canonicalUrl,
@@ -94,6 +123,7 @@ function buildPrerenderTargets(): PrerenderTarget[] {
     },
     {
       routePath: '/escrow-policy',
+      emitHtmlAlias: true,
       title: ROUTE_SEO.escrow.title,
       description: ROUTE_SEO.escrow.description,
       canonicalUrl: ROUTE_SEO.escrow.canonicalUrl,
@@ -102,6 +132,7 @@ function buildPrerenderTargets(): PrerenderTarget[] {
     },
     {
       routePath: '/terms',
+      emitHtmlAlias: true,
       title: ROUTE_SEO.terms.title,
       description: ROUTE_SEO.terms.description,
       canonicalUrl: ROUTE_SEO.terms.canonicalUrl,
@@ -110,6 +141,7 @@ function buildPrerenderTargets(): PrerenderTarget[] {
     },
     {
       routePath: '/privacy',
+      emitHtmlAlias: true,
       title: ROUTE_SEO.privacy.title,
       description: ROUTE_SEO.privacy.description,
       canonicalUrl: ROUTE_SEO.privacy.canonicalUrl,
@@ -118,13 +150,36 @@ function buildPrerenderTargets(): PrerenderTarget[] {
     },
     {
       routePath: '/insights',
+      emitHtmlAlias: true,
       title: INSIGHTS_INDEX_SEO.title,
       description: INSIGHTS_INDEX_SEO.description,
       canonicalUrl: INSIGHTS_INDEX_SEO.canonicalUrl,
       ogType: 'website',
       schema: buildInsightsIndexSchema(),
     },
+    {
+      routePath: '/blog',
+      emitHtmlAlias: true,
+      title: BLOG_INDEX_SEO.title,
+      description: BLOG_INDEX_SEO.description,
+      canonicalUrl: BLOG_INDEX_SEO.canonicalUrl,
+      ogType: 'website',
+      schema: buildBlogIndexSchema(),
+    },
   ];
+
+  for (const landing of PROGRAMMATIC_LANDING_LIST) {
+    const seo = ROUTE_SEO[landing.slug];
+    targets.push({
+      routePath: landing.routePath,
+      emitHtmlAlias: true,
+      title: seo.title,
+      description: seo.description,
+      canonicalUrl: seo.canonicalUrl,
+      ogType: 'website',
+      schema: buildProgrammaticLandingSchema(landing.slug, landing.serviceType, landing.faqs),
+    });
+  }
 
   for (const article of INSIGHTS_ARTICLES_META) {
     const seoOverride = GUIDE_SEO_OVERRIDES[article.slug];
@@ -133,11 +188,28 @@ function buildPrerenderTargets(): PrerenderTarget[] {
     const canonicalUrl = `https://postwipe.com/insights/${article.slug}`;
     targets.push({
       routePath: `/insights/${article.slug}`,
+      emitHtmlAlias: true,
       title,
       description,
       canonicalUrl,
       ogType: 'article',
-      schema: buildArticlePageSchema(article),
+      schema: buildArticlePageSchema(article, 'insights'),
+    });
+  }
+
+  for (const post of BLOG_ARTICLES_DATA) {
+    const seoOverride = BLOG_SEO_OVERRIDES[post.slug];
+    const title = seoOverride?.title ?? `${post.title} | PostWipe`;
+    const description = seoOverride?.description ?? post.executiveSummary;
+    const canonicalUrl = `https://postwipe.com/blog/${post.slug}`;
+    targets.push({
+      routePath: `/blog/${post.slug}`,
+      emitHtmlAlias: true,
+      title,
+      description,
+      canonicalUrl,
+      ogType: 'article',
+      schema: buildArticlePageSchema(post, 'blog'),
     });
   }
 
@@ -180,15 +252,28 @@ function main() {
       `<script id="postwipe-jsonld" type="application/ld+json">\n${safeJsonLd}\n    </script>`
     );
 
-    const outPath =
+    const cleanRelative = target.routePath.replace(/^\//, '');
+    const folderOutPath =
       target.routePath === '/'
         ? path.join(DIST_DIR, 'index.html')
-        : path.join(DIST_DIR, target.routePath.replace(/^\//, ''), 'index.html');
+        : path.join(DIST_DIR, cleanRelative, 'index.html');
 
-    fs.mkdirSync(path.dirname(outPath), { recursive: true });
-    fs.writeFileSync(outPath, pageHtml, 'utf8');
-    console.log(`[prerender] Wrote ${path.relative(DIST_DIR, outPath)}`);
+    fs.mkdirSync(path.dirname(folderOutPath), { recursive: true });
+    fs.writeFileSync(folderOutPath, pageHtml, 'utf8');
+    console.log(`[prerender] Wrote ${path.relative(DIST_DIR, folderOutPath)}`);
+
+    if (target.emitHtmlAlias && cleanRelative) {
+      const htmlAliasPath = path.join(DIST_DIR, `${cleanRelative}.html`);
+      fs.mkdirSync(path.dirname(htmlAliasPath), { recursive: true });
+      fs.writeFileSync(htmlAliasPath, pageHtml, 'utf8');
+    }
   }
+
+  // Generate dist/404.html from the unmodified SPA shell so GitHub Pages
+  // cleanly handles direct reloads on dynamic/subpath routes without indexing 404s.
+  const spaFallbackHtml = replaceMetaContent(templateHtml, 'name', 'robots', 'noindex, follow');
+  fs.writeFileSync(path.join(DIST_DIR, '404.html'), spaFallbackHtml, 'utf8');
+  console.log('[prerender] Wrote 404.html SPA fallback');
 
   console.log(`[prerender] Successfully pre-rendered ${targets.length} routes.`);
 }

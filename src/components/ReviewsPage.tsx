@@ -30,7 +30,7 @@ interface ReviewsPageProps {
 export const REVIEWS_PAGE_FAQS = [
   {
     q: 'What types of customer or employer reviews qualify for removal?',
-    a: 'Platforms such as Google Maps, Trustpilot, Glassdoor, and Sitejabber only remove reviews that violate their published content guidelines or applicable law, such as conflict-of-interest competitor posts, harassment, private employee information, extortion, or fabricated non-customer spam. Truthful customer feedback cannot be removed and is declined.',
+    a: 'Platforms such as Google Maps, Trustpilot, Glassdoor, and Sitejabber only remove reviews that violate their published content guidelines or applicable law, such as conflict of interest competitor posts, harassment, private employee information, extortion, or fabricated noncustomer spam. Truthful customer feedback cannot be removed and is declined.',
   },
   {
     q: 'Does PostWipe generate or buy fake positive reviews?',
@@ -90,7 +90,7 @@ export function ReviewsPage({
           subject: `New PostWipe Review Audit Request (${generatedCaseId}) - ${cleanName}`,
           from_name: 'PostWipe Review Desk',
           case_reference: generatedCaseId,
-          service_type: 'Policy-Violating Review Assessment',
+          service_type: 'Policy Violating Review Assessment',
           platform,
           name: cleanName,
           email: cleanEmail,
@@ -134,14 +134,14 @@ export function ReviewsPage({
       icon: MapPin,
       accentColor: 'text-[#60A5FA]',
       description:
-        'Evaluation and reporting of competitor conflict-of-interest posts, off-topic spam, or harassing content that breaches Google Maps Prohibited Content guidelines.',
+        'Evaluation and reporting of competitor conflict of interest posts, off topic spam, or harassing content that breaches Google Maps Prohibited Content guidelines.',
     },
     {
       name: 'Trustpilot Profiles',
       icon: Star,
       accentColor: 'text-emerald-400',
       description:
-        'Documentation and reporting for non-customer or fabricated entries, personal data exposure, or extortion attempts violating Trustpilot Guidelines.',
+        'Documentation and reporting for noncustomer or fabricated entries, personal data exposure, or extortion attempts violating Trustpilot Guidelines.',
     },
     {
       name: 'Glassdoor Employer Pages',
@@ -167,19 +167,19 @@ export function ReviewsPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
               <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#60A5FA] mb-4">
-                Policy-Violating Review Support
+                Policy Violating Review Support
               </div>
 
               <h1 className="font-display text-[36px] sm:text-[48px] lg:text-[52px] font-extrabold text-white tracking-tight leading-[1.06] mb-6">
-                Eligibility Review &amp; Takedown Filings for <span className="pw-hl">Policy-Violating</span> Reviews.
+                Eligibility Review &amp; Takedown Filings for <span className="pw-hl">Policy Violating</span> Reviews.
               </h1>
 
               <div className="space-y-3.5 text-[16px] sm:text-[17.5px] text-slate-300 leading-relaxed max-w-2xl mb-8">
                 <p>
-                  We assist businesses with reporting fake, non-customer, harassing, or conflict-of-interest reviews on third-party platforms including Google Maps, Trustpilot, Glassdoor, and Sitejabber through official platform reporting and legal channels.
+                  We assist businesses with reporting fake, noncustomer, harassing, or conflict of interest reviews on third party platforms including Google Maps, Trustpilot, Glassdoor, and Sitejabber through official platform reporting and legal channels.
                 </p>
                 <p className="text-slate-400 text-sm">
-                  We <strong className="text-white">do not remove truthful customer reviews</strong> or legitimate complaints. Eligible takedowns use <strong className="text-white">Escrow.com</strong> pay-on-success; outcomes depend on the review platform and are not guaranteed.
+                  We <strong className="text-white">do not remove truthful customer reviews</strong> or legitimate complaints. Eligible takedowns use <strong className="text-white">Escrow.com</strong> pay on success; outcomes depend on the review platform and are not guaranteed.
                 </p>
               </div>
 
@@ -244,7 +244,7 @@ export function ReviewsPage({
                 <div className="pt-4 space-y-3">
                   <div className="p-4 rounded-xl bg-[#0B0F19] border border-slate-800 space-y-2.5">
                     <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="text-slate-300 font-bold">Example Third-Party Listing</span>
+                      <span className="text-slate-300 font-bold">Example Third Party Listing</span>
                       <span
                         className={`px-2 py-0.5 rounded font-bold ${
                           reviewPreviewMode === 'after'
@@ -259,7 +259,7 @@ export function ReviewsPage({
                     {reviewPreviewMode === 'before' ? (
                       <div className="space-y-2 pt-1">
                         <p className="text-xs text-slate-300 leading-relaxed bg-rose-950/20 p-3 rounded-lg border border-rose-500/30">
-                          Example non-customer or competitor conflict-of-interest post containing false allegations or private employee details.
+                          Example noncustomer or competitor conflict of interest post containing false allegations or private employee details.
                         </p>
                         <div className="flex items-center gap-2 text-[11px] text-amber-300 font-mono">
                           <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
@@ -269,7 +269,7 @@ export function ReviewsPage({
                     ) : (
                       <div className="space-y-2 pt-1">
                         <div className="p-3 rounded-lg bg-blue-950/25 border border-blue-500/30 text-xs text-blue-200 leading-relaxed">
-                          Illustrative outcome: platform removes policy-violating review after formal evidence submission; client verifies prior to Escrow.com release.
+                          Illustrative outcome: platform removes policy violating review after formal evidence submission; client verifies prior to Escrow.com release.
                         </div>
                         <div className="flex items-center gap-2 text-[11px] text-[#60A5FA] font-mono">
                           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
@@ -281,7 +281,7 @@ export function ReviewsPage({
 
                   <div className="pt-2 flex items-center justify-between text-xs text-slate-400 font-mono">
                     <span>Platform Policy Channels</span>
-                    <span className="text-[#60A5FA]">Escrow.com Pay-on-Success</span>
+                    <span className="text-[#60A5FA]">Escrow.com Pay on Success</span>
                   </div>
                 </div>
               </div>
@@ -345,7 +345,7 @@ export function ReviewsPage({
                 <div className="p-4 rounded-xl bg-[#0F172A] border border-slate-800 flex items-start gap-3">
                   <Lock className="w-4 h-4 text-[#60A5FA] shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-sm font-bold text-white">Escrow.com Pay-on-Success</h3>
+                    <h3 className="text-sm font-bold text-white">Escrow.com Pay on Success</h3>
                     <p className="text-xs text-slate-300 mt-0.5">
                       No upfront fee to PostWipe. If removal does not occur in the agreed timeframe, deposits return under Escrow.com terms.
                     </p>
@@ -464,7 +464,7 @@ export function ReviewsPage({
                         required
                         value={context}
                         onChange={(e) => setContext(e.target.value)}
-                        placeholder="e.g. Competitor post, non-customer spam, private employee details..."
+                        placeholder="e.g. Competitor post, noncustomer spam, private employee details..."
                         className="w-full px-4 py-3.5 rounded-xl border border-slate-700 bg-[#0B0F19] text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/20 outline-none text-sm resize-none transition-all"
                       />
                     </div>
@@ -549,7 +549,7 @@ export function ReviewsPage({
               Review Removal FAQ
             </h2>
             <p className="text-slate-300 text-sm sm:text-base">
-              Plain-language answers on eligibility and Escrow.com rules.
+              Plain language answers on eligibility and Escrow.com rules.
             </p>
           </div>
 

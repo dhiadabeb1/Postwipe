@@ -68,10 +68,10 @@ export function LegalPoliciesPage({
               <div className="rounded-2xl bg-[#0F172A] border border-slate-800 p-7 sm:p-9 space-y-4">
                 <div className="flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-wider text-[#60A5FA]">
                   <Lock className="w-4 h-4" />
-                  <span>Step-by-Step Escrow.com Flow</span>
+                  <span>Step by Step Escrow.com Flow</span>
                 </div>
                 <h2 className="font-display text-2xl font-extrabold text-white">
-                  How Pay-on-Success Works with Escrow.com
+                  How Pay on Success Works with Escrow.com
                 </h2>
                 <ol className="space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed list-decimal pl-5">
                   <li>
@@ -81,7 +81,7 @@ export function LegalPoliciesPage({
                     <strong className="text-white">Escrow.com transaction setup:</strong> If you decide to proceed, we create an Escrow.com transaction stating the exact URL(s), target comment or post scope, agreed timeframe, and verification criteria. You deposit the agreed funds with Escrow.com directly. PostWipe does not hold your deposit in a private bank account prior to completion. Standard Escrow.com transaction fees are paid by the buyer unless otherwise agreed in writing prior to funding.
                   </li>
                   <li>
-                    <strong className="text-white">Filing and review period:</strong> PostWipe prepares and submits the removal request through official reporting or legal channels. Outcomes and review speed depend on third-party platforms and are not guaranteed.
+                    <strong className="text-white">Filing and review period:</strong> PostWipe prepares and submits the removal request through official reporting or legal channels. Outcomes and review speed depend on third party platforms and are not guaranteed.
                   </li>
                   <li>
                     <strong className="text-white">Inspection and release on success:</strong> When the target URL or comment is removed, you receive notice and an inspection window through Escrow.com to verify the live URL yourself before approving fund release.
@@ -97,7 +97,7 @@ export function LegalPoliciesPage({
                   Unless otherwise specified in writing in your Escrow.com agreement, &ldquo;success&rdquo; means the agreed target post or agreed specific comment is removed or inaccessible on the host platform (for example, displaying a Reddit filter/removal notice or a HTTP 404/deleted state) when inspected during the agreed Escrow.com inspection period.
                 </p>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  Where the scope includes search snippet cleanup, PostWipe also submits Google Outdated Content Removal / refresh requests after source deletion. Search engine and AI answer recrawl timing depends on Google and third-party providers and cannot be controlled directly.
+                  Where the scope includes search snippet cleanup, PostWipe also submits Google Outdated Content Removal / refresh requests after source deletion. Search engine and AI answer recrawl timing depends on Google and third party providers and cannot be controlled directly.
                 </p>
               </div>
 
@@ -134,7 +134,7 @@ export function LegalPoliciesPage({
               <div className="rounded-2xl bg-[#0F172A] border border-slate-800 p-7 sm:p-9 space-y-4">
                 <div className="flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-wider text-[#60A5FA]">
                   <FileText className="w-4 h-4" />
-                  <span>Plain-Language Service Agreement</span>
+                  <span>Plain Language Service Agreement</span>
                 </div>
                 <h2 className="font-display text-2xl font-extrabold text-white">
                   1. Contracting Entity and Independent Status
@@ -145,7 +145,7 @@ export function LegalPoliciesPage({
                   <strong className="text-white">{BUSINESS_CONFIG.ownerOrPrincipalName}</strong> ({BUSINESS_CONFIG.cityCountryLocation}).
                 </p>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  PostWipe is an independent online content removal assistance service. We are not affiliated with, endorsed by, or acting as an agent of Reddit, Inc., Google LLC, Escrow.com, or any third-party publisher or review platform.
+                  PostWipe is an independent online content removal assistance service. We are not affiliated with, endorsed by, or acting as an agent of Reddit, Inc., Google LLC, Escrow.com, or any third party publisher or review platform.
                 </p>
               </div>
 
@@ -174,7 +174,7 @@ export function LegalPoliciesPage({
                   3. No Guarantee of Outcome &amp; Payment via Escrow.com
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  PostWipe does not control Reddit, publishers, review platforms, or search engines. Outcomes depend on third-party platform decisions and applicable law and are not guaranteed. Because we operate on a pay-on-success basis via Escrow.com, fees agreed in your written Escrow.com scope are payable only upon completion of the defined removal milestone as explained in our{' '}
+                  PostWipe does not control Reddit, publishers, review platforms, or search engines. Outcomes depend on third party platform decisions and applicable law and are not guaranteed. Because we operate on a pay on success basis via Escrow.com, fees agreed in your written Escrow.com scope are payable only upon completion of the defined removal milestone as explained in our{' '}
                   <a
                     href="/escrow-policy"
                     onClick={(e) => {
@@ -194,7 +194,7 @@ export function LegalPoliciesPage({
                   4. Not Legal Representation &amp; Governing Law
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  Information on this website and case assessments provided by PostWipe do not constitute formal attorney-client legal representation unless explicitly stated in a separate written agreement with qualified legal counsel. Any disputes arising under these terms are governed by the laws of{' '}
+                  Information on this website and case assessments provided by PostWipe do not constitute formal attorney client legal representation unless explicitly stated in a separate written agreement with qualified legal counsel. Any disputes arising under these terms are governed by the laws of{' '}
                   <strong className="text-white">{BUSINESS_CONFIG.governingLawJurisdiction}</strong>.
                 </p>
               </div>
@@ -206,7 +206,7 @@ export function LegalPoliciesPage({
               <div className="rounded-2xl bg-[#0F172A] border border-slate-800 p-7 sm:p-9 space-y-4">
                 <div className="flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-wider text-[#60A5FA]">
                   <ShieldCheck className="w-4 h-4" />
-                  <span>Plain-Language Data Handling</span>
+                  <span>Plain Language Data Handling</span>
                 </div>
                 <h2 className="font-display text-2xl font-extrabold text-white">
                   1. Information We Collect When You Request an Audit
@@ -221,7 +221,7 @@ export function LegalPoliciesPage({
                   2. How Submissions Are Routed and Used
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  We use your submitted information strictly to evaluate content eligibility, respond with a quote, or coordinate an Escrow.com engagement. Form submissions on this site are transmitted via third-party form delivery services (Web3Forms and backup FormSubmit delivery) or directly via your chosen email or WhatsApp message. Basic aggregate traffic measurement is handled via Google Analytics (`G-H22W3JWG9V`).
+                  We use your submitted information strictly to evaluate content eligibility, respond with a quote, or coordinate an Escrow.com engagement. Form submissions on this site are transmitted via third party form delivery services (Web3Forms and backup FormSubmit delivery) or directly via your chosen email or WhatsApp message. Basic aggregate traffic measurement is handled via Google Analytics (`G-H22W3JWG9V`).
                 </p>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                   We do not publish submitted client URLs or sell contact information. A mutual NDA is available upon request prior to sharing sensitive supporting documentation.

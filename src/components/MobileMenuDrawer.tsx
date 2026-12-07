@@ -8,6 +8,9 @@ import {
   Scale,
   Lock,
   ArrowRight,
+  Search,
+  MessageSquareOff,
+  FileText,
   X,
 } from 'lucide-react';
 import type { AppPageRoute } from '../utils/seoSchema';
@@ -36,6 +39,42 @@ export function MobileMenuDrawer({
       icon: ShieldCheck,
     },
     {
+      page: 'audit-checker',
+      label: 'Free Link Audit Checker',
+      subtitle: 'Check Reddit / news URL & Google index',
+      icon: Search,
+    },
+    {
+      page: 'remove-reddit-post-from-google',
+      label: 'Remove Reddit Post From Google',
+      subtitle: 'Source deletion + Google snippet refresh',
+      icon: Search,
+    },
+    {
+      page: 'remove-reddit-comment-defamation',
+      label: 'Remove Defamatory Comments',
+      subtitle: 'Targeted single comment filings from $300',
+      icon: MessageSquareOff,
+    },
+    {
+      page: 'suppress-negative-news-articles',
+      label: 'Suppress Negative News',
+      subtitle: 'Editorial outreach & search suppression',
+      icon: Globe,
+    },
+    {
+      page: 'google-search-deindexing-service',
+      label: 'Google Search Deindexing',
+      subtitle: 'Outdated Content & privacy deindexing',
+      icon: Search,
+    },
+    {
+      page: 'online-reputation-management-escrow',
+      label: 'Escrow.com ORM Service',
+      subtitle: 'Pay on success reputation protection',
+      icon: Lock,
+    },
+    {
       page: 'news',
       label: 'News & Media Removal',
       subtitle: 'Publisher outreach & search refresh support',
@@ -48,6 +87,18 @@ export function MobileMenuDrawer({
       icon: Star,
     },
     {
+      page: 'blog',
+      label: 'Blog Articles',
+      subtitle: 'Pricing, Google timelines & Escrow guides',
+      icon: FileText,
+    },
+    {
+      page: 'insights',
+      label: 'Q&A Guides',
+      subtitle: 'Short answers on Reddit, Google & Escrow',
+      icon: BookOpen,
+    },
+    {
       page: 'eligibility',
       label: 'Eligibility & Ethics',
       subtitle: 'What qualifies and what we decline',
@@ -56,14 +107,8 @@ export function MobileMenuDrawer({
     {
       page: 'escrow',
       label: 'Refund & Escrow Policy',
-      subtitle: 'How Escrow.com pay-on-success works',
+      subtitle: 'How Escrow.com pay on success works',
       icon: Lock,
-    },
-    {
-      page: 'insights',
-      label: 'Q&A Guides',
-      subtitle: 'Plain guides on Reddit, Google & Escrow',
-      icon: BookOpen,
     },
     {
       page: 'about',
@@ -108,7 +153,7 @@ export function MobileMenuDrawer({
                     onSelectPage(item.page);
                     onClose();
                   }}
-                  className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 cursor-pointer min-h-[44px] ${
+                  className={`w-full text-left p-3 rounded-xl border transition-all flex items-start gap-3 cursor-pointer min-h-[44px] ${
                     isActive
                       ? 'bg-blue-950/60 border-blue-500/40 text-white'
                       : 'bg-[#0F172A] border-slate-800 text-slate-300 hover:border-slate-700'

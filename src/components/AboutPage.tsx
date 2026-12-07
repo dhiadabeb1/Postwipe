@@ -33,17 +33,17 @@ export function AboutPage({
       icon: Scale,
       title: 'Official Reporting and Legal Channels',
       description:
-        'We prepare evidence-backed removal submissions for Reddit official reporting and legal channels rather than contacting volunteer subreddit moderators or engaging in public thread arguments.',
+        'We prepare evidence backed removal submissions for Reddit official reporting and legal channels rather than contacting volunteer subreddit moderators or engaging in public thread arguments.',
     },
     {
       icon: Lock,
-      title: 'Escrow.com Pay-on-Success',
+      title: 'Escrow.com Pay on Success',
       description:
         'There is no upfront service fee paid directly to PostWipe. Funds are held by Escrow.com until the agreed removal outcome is verified, or returned per Escrow.com rules if removal does not occur.',
     },
     {
       icon: Globe,
-      title: 'Post-Removal Search Snippet Requests',
+      title: 'Post Removal Search Snippet Requests',
       description:
         'After source content is removed, we can submit Google Outdated Content Removal / refresh requests so cached snippets update when search engines and AI systems recrawl.',
     },
@@ -66,11 +66,11 @@ export function AboutPage({
             </div>
 
             <h1 className="font-display text-[36px] sm:text-[48px] lg:text-[52px] font-extrabold text-white tracking-tight leading-[1.06] mb-6">
-              Honest, Policy-Based <span className="pw-hl">Content Removal</span> Support via Escrow.com.
+              Honest, Policy Based <span className="pw-hl">Content Removal</span> Support via Escrow.com.
             </h1>
 
             <p className="text-[16px] sm:text-[18px] text-slate-300 leading-relaxed mb-8">
-              PostWipe assists businesses and individuals with removing eligible Reddit posts, comments, policy-violating reviews, and online articles through official reporting and legal channels, using Escrow.com pay-on-success settlement. Outcomes depend on Reddit, publishers, and search engines and are not guaranteed.
+              PostWipe assists businesses and individuals with removing eligible Reddit posts, comments, policy violating reviews, and online articles through official reporting and legal channels, using Escrow.com pay on success settlement. Outcomes depend on Reddit, publishers, and search engines and are not guaranteed.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">

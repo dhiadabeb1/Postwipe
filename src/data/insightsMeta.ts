@@ -35,11 +35,11 @@ export const INSIGHTS_ARTICLES_META: ArticleSchemaInput[] = [
     updatedDateIso: BUSINESS_CONFIG.lastUpdatedIso,
     tags: ['Reddit Policy'],
     executiveSummary:
-      'Reddit removes content that breaks sitewide rules or applicable law such as privacy leaks, harassment, impersonation, non-consensual media, and IP infringement, while leaving lawful opinions intact.',
+      'Reddit removes content that breaks sitewide rules or applicable law such as privacy leaks, harassment, impersonation, nonconsensual media, and IP infringement, while leaving lawful opinions intact.',
     wordCount: 340,
     faqs: [
       {
-        q: 'What if a post combines one rule-breaking comment with an otherwise normal discussion?',
+        q: 'What if a post combines one rule breaking comment with an otherwise normal discussion?',
         a: 'In that case, you can focus the request on removing the specific violating comment rather than the entire thread.',
       },
       {
@@ -86,7 +86,7 @@ export const INSIGHTS_ARTICLES_META: ArticleSchemaInput[] = [
     faqs: [
       {
         q: 'Can you remove a Google search result while the Reddit post is still live and unchanged?',
-        a: 'Usually no, unless the page meets strict legal removal criteria under local law (such as personal doxxing or court-ordered defamation). Otherwise, Google keeps indexing public live pages until the source changes.',
+        a: 'Usually no, unless the page meets strict legal removal criteria under local law (such as personal doxxing or court ordered defamation). Otherwise, Google keeps indexing public live pages until the source changes.',
       },
       {
         q: 'Does PostWipe control ChatGPT or Perplexity indexes?',
@@ -97,7 +97,7 @@ export const INSIGHTS_ARTICLES_META: ArticleSchemaInput[] = [
   {
     id: 'guide-05',
     slug: 'how-escrow-works-for-pay-on-success-services',
-    title: 'How escrow works for pay-on-success services',
+    title: 'How escrow works for pay on success services',
     subheadline:
       'A clear explanation of how Escrow.com protects buyers hiring a content removal service, what triggers payment release, and what happens if removal does not occur.',
     publishedDateIso: BUSINESS_CONFIG.lastUpdatedIso,

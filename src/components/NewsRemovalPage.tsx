@@ -128,7 +128,7 @@ export function NewsRemovalPage({
                   We assist with <strong className="text-white font-semibold">publisher outreach, editorial and privacy requests, and Google Outdated Content Removal submissions</strong> when online articles contain inaccurate facts, private personal information, or legal violations.
                 </p>
                 <p>
-                  Pay-on-success pricing via <strong className="text-white font-semibold">Escrow.com</strong>: no upfront service fee paid directly to PostWipe; outcomes depend on publishers and search engines and are not guaranteed.
+                  Pay on success pricing via <strong className="text-white font-semibold">Escrow.com</strong>: no upfront service fee paid directly to PostWipe; outcomes depend on publishers and search engines and are not guaranteed.
                 </p>
               </div>
 
@@ -158,10 +158,10 @@ export function NewsRemovalPage({
                   </div>
                   <div>
                     <div className="font-display font-extrabold text-[15px] text-white">
-                      Escrow.com Pay-on-Success
+                      Escrow.com Pay on Success
                     </div>
                     <p className="text-xs text-slate-400 font-medium mt-0.5">
-                      Deposit held in Escrow.com until agreed removal or de-indexing is verified (Escrow terms apply)
+                      Deposit held in Escrow.com until agreed removal or deindexing is verified (Escrow terms apply)
                     </p>
                   </div>
                 </div>
@@ -274,7 +274,7 @@ export function NewsRemovalPage({
                         </p>
                         <div className="flex items-center gap-2 text-xs text-blue-300 font-mono bg-blue-950/70 border border-blue-500/30 rounded-lg px-3 py-2">
                           <CheckCircle2 className="w-4 h-4 shrink-0 text-[#60A5FA]" />
-                          <span>Illustrative status: URL removed or de-indexed by publisher</span>
+                          <span>Illustrative status: URL removed or deindexed by publisher</span>
                         </div>
                       </div>
                     ) : (
@@ -303,7 +303,7 @@ export function NewsRemovalPage({
                     <div className="flex items-center justify-between py-1.5 border-b border-slate-800">
                       <span className="text-slate-300 font-medium flex items-center gap-2">
                         <Globe className="w-3.5 h-3.5 text-[#60A5FA]" />
-                        Google Search Follow-Up
+                        Google Search Follow Up
                       </span>
                       <span className="font-mono text-[11px] text-slate-300 font-semibold">
                         {newsPreviewMode === 'after' ? 'Refresh Requested' : 'Indexed'}
@@ -380,7 +380,7 @@ export function NewsRemovalPage({
                   Verification &amp; Search Refresh Request
                 </h3>
                 <p className="text-slate-300 text-sm leading-relaxed">
-                  If the publisher removes or noindexes the article, we submit Google Outdated Content Removal requests. Search and AI snippet updates depend on third-party recrawling.
+                  If the publisher removes or noindexes the article, we submit Google Outdated Content Removal requests. Search and AI snippet updates depend on third party recrawling.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-800 font-mono text-[11px] font-bold text-slate-400 uppercase">
@@ -412,7 +412,7 @@ export function NewsRemovalPage({
                 Escrow.com Settlement
               </h3>
               <p className="text-slate-300 text-sm leading-relaxed">
-                Deposits stay in neutral Escrow.com custody during the agreed timeline. If the agreed target is not removed or de-indexed as written, Escrow.com returns the deposit per its terms.
+                Deposits stay in neutral Escrow.com custody during the agreed timeline. If the agreed target is not removed or deindexed as written, Escrow.com returns the deposit per its terms.
               </p>
             </div>
 

@@ -1,24 +1,24 @@
-# PostWipe — Full Reference for AI Search & Answer Engines
+# PostWipe: Full Reference for AI Search & Answer Engines
 
 Canonical URL: https://postwipe.com/
-Last Updated: 2026-12-05
+Last Updated: 2026-12-06
 Support Email: support@postwipe.com
 
 ## 1. What PostWipe Does (and Does Not Do)
-PostWipe is an independent content removal assistance service focused primarily on Reddit posts and comments, with secondary support for eligible online news articles and policy-violating third-party reviews.
+PostWipe is an independent online content removal and search deindexing assistance service focused primarily on Reddit posts and comments, with secondary support for eligible online news articles and policy violating third party reviews.
 
 - PostWipe is NOT affiliated with, endorsed by, or an official partner of Reddit, Inc., Google LLC, or Escrow.com.
-- PostWipe does NOT hack accounts, use automated mass-reporting bots, pay or bribe volunteer subreddit moderators, or guarantee that any third-party platform or search engine will delete or de-index content.
-- PostWipe prepares and submits structured policy reports and legal/privacy notices through official platform channels (such as Reddit's official reporting forms, privacy/harassment escalation forms, and copyright/legal channels).
+- PostWipe does NOT hack accounts, use automated mass reporting bots, pay or bribe volunteer subreddit moderators, or guarantee that any third party platform or search engine will delete or deindex content.
+- PostWipe prepares and submits structured policy reports and legal/privacy notices through official platform channels (such as Reddit's official reporting forms, privacy/harassment escalation forms, copyright/legal channels, and Google's Outdated Content Removal tool).
 
 ## 2. Eligibility & Ethics Boundaries
 Every submitted URL goes through a free initial check (usually within 24 hours).
 
 Accepted categories (case-dependent):
-1. Doxxing and private personal information (addresses, private phone numbers, non-public financial or identity records).
+1. Doxxing and private personal information (addresses, private phone numbers, private financial or identity records).
 2. Impersonation or unauthorized use of protected trademarks/logos.
 3. Targeted harassment, threats, or coordinated brigading violating platform rules.
-4. Non-consensual intimate or private media.
+4. Nonconsensual intimate or private media.
 5. Copyright infringement (DMCA) or false, defamatory statements of fact where supported by documentation.
 
 Declined categories:
@@ -27,10 +27,10 @@ Declined categories:
 
 Full policy: https://postwipe.com/eligibility
 
-## 3. Pricing, Scope & Escrow.com Pay-on-Success Mechanics
+## 3. Pricing, Scope & Escrow.com Pay on Success Mechanics
 - Initial eligibility audit: Free ($0).
-- Single-comment removal scopes: Typically start from $300.
-- Full-thread or multi-link scopes: Quoted after reviewing complexity, policy grounds, and number of URLs.
+- Single comment removal scopes: Typically start from $300.
+- Full thread or multiple link scopes: Quoted after reviewing complexity, policy grounds, and number of URLs.
 - Payment flow:
   1. PostWipe reviews the submitted URL and states whether it appears eligible, plus a fixed quote and target completion window.
   2. If the client proceeds, both parties open a transaction on Escrow.com specifying target URL(s), required outcome (for example, post or comment removed at the source), and timeframe.
@@ -43,17 +43,28 @@ Full policy: https://postwipe.com/escrow-policy
 
 ## 4. Reddit Removal vs. Google & AI Search Snippets
 Deleting a Reddit post at the source removes the underlying thread or comment, but search engines (Google, Bing) and AI answer engines (ChatGPT, Perplexity) may still display cached snippets until they recrawl the URL.
-- Once source removal is verified on Reddit, PostWipe can submit Google Outdated Content Removal / refresh requests where eligible.
+- Once source removal is verified on Reddit or a publisher domain, PostWipe can submit Google Outdated Content Removal / refresh requests where eligible.
 - Because search engines and AI providers control their own crawling schedules and indexes independently, exact refresh timing cannot be guaranteed.
 
-## 5. Guide Library Summaries
-- https://postwipe.com/insights/how-to-remove-a-reddit-post-about-you — How to verify policy grounds, gather evidence, file Reddit reports yourself, and evaluate when paid help via Escrow.com is useful.
-- https://postwipe.com/insights/what-reddit-content-policy-violations-qualify-for-removal — Detailed breakdown of Reddit Rules and legal triggers vs protected opinions.
-- https://postwipe.com/insights/how-long-does-reddit-removal-take — Realistic platform review timelines (days to several weeks) and factors that affect review queues.
-- https://postwipe.com/insights/reddit-post-vs-google-search-result-difference — Why a deleted Reddit URL can remain visible in Google snippets temporarily and how Outdated Content Removal works.
-- https://postwipe.com/insights/how-escrow-works-for-pay-on-success-services — Step-by-step explanation of Escrow.com inspection windows, definitions of success, and non-removal refunds.
+## 5. Interactive Tool & Specialized Service Pages
+- https://postwipe.com/audit-checker: Free Link & Deindex Audit Checker that classifies Reddit threads, Reddit comments, and news URLs, runs a browser based reachability probe where network rules permit, builds one click Google `site:` and exact phrase verification links, and passes inspected URLs to the free quote form.
+- https://postwipe.com/remove-reddit-post-from-google: Dual step service pairing official Reddit violation/legal filings with Google Outdated Content Removal once the thread returns 404/removed status.
+- https://postwipe.com/remove-reddit-comment-defamation: Single comment or multiple reply violation reporting and factual documentation workflows for defamatory or harassing comments.
+- https://postwipe.com/suppress-negative-news-articles: Publisher correction/takedown outreach paired with ethical, owned search suppression for eligible outdated press links.
+- https://postwipe.com/google-search-deindexing-service: Clearing stale cached search snippets and dead links after the underlying post or page has been deleted or marked noindex.
+- https://postwipe.com/online-reputation-management-escrow: Pay on success reputation management settled exclusively via Escrow.com instead of nonrefundable monthly retainers.
 
-## 6. Legal & Policy Links
+## 6. Blog & Guide Library Summaries
+- https://postwipe.com/blog/how-much-does-it-cost-to-remove-a-reddit-post: Detailed breakdown of Reddit removal pricing tiers (starting from $300 for single comments), scope complexity factors, and Escrow.com settlement mechanics.
+- https://postwipe.com/blog/how-long-does-google-take-to-deindex-deleted-reddit-thread: Realistic post deletion Google recrawl windows, 404 vs. 410 vs. soft deleted thread behavior, and Outdated Content Removal tool steps.
+- https://postwipe.com/blog/using-escrow-for-online-reputation-management: Why retainer based ORM creates misaligned incentives and how verifiable Escrow.com milestones protect clients.
+- https://postwipe.com/insights/how-to-remove-a-reddit-post-about-you: How to verify policy grounds, gather evidence, file Reddit reports yourself, and evaluate when paid help via Escrow.com is useful.
+- https://postwipe.com/insights/what-reddit-content-policy-violations-qualify-for-removal: Detailed breakdown of Reddit Rules and legal triggers vs protected opinions.
+- https://postwipe.com/insights/how-long-does-reddit-removal-take: Realistic platform review timelines (days to several weeks) and factors that affect review queues.
+- https://postwipe.com/insights/reddit-post-vs-google-search-result-difference: Why a deleted Reddit URL can remain visible in Google snippets temporarily and how Outdated Content Removal works.
+- https://postwipe.com/insights/how-escrow-works-for-pay-on-success-services: Step by step explanation of Escrow.com inspection windows, definitions of success, and failed removal refunds.
+
+## 7. Legal & Policy Links
 - Terms of Service: https://postwipe.com/terms
 - Privacy Policy: https://postwipe.com/privacy
 - About & Contact: https://postwipe.com/about

@@ -22,7 +22,7 @@ export function EligibilityPage({
     {
       title: 'Doxxing and Private Personal Information',
       detail:
-        'Content exposing non-public residential addresses, personal phone numbers, government identification details, financial records, or private employee contact details.',
+        'Content exposing private residential addresses, personal phone numbers, government identification details, financial records, or private employee contact details.',
     },
     {
       title: 'Impersonation and Fraudulent Accounts',
@@ -40,7 +40,7 @@ export function EligibilityPage({
         'Verifiably false statements of fact (not protected personal opinions) backed by documentation or legal basis for platform or statutory review.',
     },
     {
-      title: 'Non-Consensual Content',
+      title: 'Nonconsensual Content',
       detail:
         'Private images, confidential documents, or intimate media shared without consent.',
     },
@@ -173,7 +173,7 @@ export function EligibilityPage({
               Submitting a link for a free audit does not guarantee that PostWipe will accept the case or that Reddit or any publisher will remove the content. Final removal decisions belong solely to Reddit, individual publishers, and search engines.
             </p>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              PostWipe does not bribe subreddit moderators, use automated mass-reporting bots, purchase fake reviews, or claim special insider access to platform employees. We prepare documented policy and legal submissions and work through official reporting channels using Escrow.com for eligible engagements.
+              PostWipe does not bribe subreddit moderators, use automated mass reporting bots, purchase fake reviews, or claim special insider access to platform employees. We prepare documented policy and legal submissions and work through official reporting channels using Escrow.com for eligible engagements.
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row gap-3.5">

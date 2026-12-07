@@ -95,7 +95,7 @@ function buildGoogleCalendarUrl(params: {
   const datesParam = `${formatGCalDate(startDate)}/${formatGCalDate(endDate)}`;
   const title = `PostWipe Eligibility Call (${params.caseId}) - ${params.name}`;
   const details = [
-    `15-Minute Confidential Reddit Removal & Escrow Consultation`,
+    `15 Minute Confidential Reddit Removal & Escrow Consultation`,
     `Case Reference: ${params.caseId}`,
     `Client: ${params.name} (${params.email})`,
     `Call Service: ${params.platform}`,
@@ -175,7 +175,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
           subject: `New PostWipe Call Request (${generatedCaseId}) - ${cleanName}`,
           from_name: 'PostWipe Calendar Desk',
           case_reference: generatedCaseId,
-          service_type: `15-Minute Consultation (${callPlatform})`,
+          service_type: `15 Minute Consultation (${callPlatform})`,
           name: cleanName,
           email: cleanEmail,
           phone_or_whatsapp: cleanPhone || 'Not provided',
@@ -232,7 +232,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
                 Schedule an Eligibility Call
               </h2>
               <p className="text-xs text-slate-400">
-                15-minute review of your target link and Escrow.com process
+                15 minute review of your target link and Escrow.com process
               </p>
             </div>
           </div>
@@ -261,7 +261,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
 
               <div>
                 <h3 className="font-display text-lg font-extrabold text-white leading-snug">
-                  15-Min Eligibility &amp; Escrow Call
+                  15 Min Eligibility &amp; Escrow Call
                 </h3>
                 <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
                   Review whether your Reddit link qualifies under Reddit Rules or law, how Escrow.com milestones work, and expected timelines.
@@ -271,7 +271,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
               <div className="space-y-2.5 pt-2 text-xs text-slate-300 font-medium">
                 <div className="flex items-center gap-2.5">
                   <Clock className="w-4 h-4 text-[#60A5FA] shrink-0" />
-                  <span>15 Minutes · 1-on-1 Confidential</span>
+                  <span>15 Minutes · 1 on 1 Confidential</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Video className="w-4 h-4 text-[#60A5FA] shrink-0" />
@@ -426,7 +426,7 @@ export function ScheduleCallModal({ onClose }: ScheduleCallModalProps) {
                       2. Select a Time ({selectedDayObj?.fullLabel})
                     </span>
                     <span className="text-[11px] font-mono text-[#60A5FA] font-semibold">
-                      15-min slots
+                      15 min slots
                     </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">

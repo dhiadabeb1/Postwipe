@@ -99,7 +99,7 @@ export function InsightsAndCompliance({
         </div>
 
         <p className="text-xs text-slate-300 leading-relaxed border-t border-slate-800 pt-4">
-          These plain-language guides explain how Reddit reporting, Google search snippet updates, and Escrow.com pay-on-success work, including when self-service reporting is enough.
+          These plain language guides explain how Reddit reporting, Google search snippet updates, and Escrow.com pay on success work, including when self service reporting is enough.
         </p>
 
         <div className="pt-2 flex flex-col gap-2.5">
@@ -177,10 +177,10 @@ export function InsightsAndCompliance({
               <span>PostWipe Guides · Reddit Policy, Google &amp; Escrow</span>
             </div>
             <p className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Plain-Language Q&amp;A Guides
+              Plain Language Q&amp;A Guides
             </p>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Practical explanations of what Reddit removes, how long reviews take, how Google search updates behave, and how Escrow.com pay-on-success works.
+              Practical explanations of what Reddit removes, how long reviews take, how Google search updates behave, and how Escrow.com pay on success works.
             </p>
           </div>
 
