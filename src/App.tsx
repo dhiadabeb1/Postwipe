@@ -21,6 +21,7 @@ import {
   Mail,
   Menu,
   X,
+  Star,
 } from 'lucide-react';
 import { PostWipeLogoMark } from './components/PostWipeLogoMark';
 import { InsightsAndCompliance } from './components/InsightsAndCompliance';
@@ -810,18 +811,42 @@ export function App({ initialPath }: { initialPath?: string }) {
                       </button>
                     </div>
 
-                    <div className="inline-flex items-center gap-3.5 bg-[#0F172A] px-4 py-3 rounded-xl border border-slate-800 shadow-md">
-                      <div className="w-10 h-10 rounded-lg bg-blue-950/60 border border-blue-500/30 flex items-center justify-center shrink-0">
-                        <Lock className="w-5 h-5 text-[#60A5FA]" />
-                      </div>
-                      <div>
-                        <div className="font-display font-extrabold text-[15px] text-white">
-                          Starts {BUSINESS_CONFIG.startingPrice} · Held by Escrow.com
+                    <div className="flex flex-wrap items-center gap-3">
+                      <div className="inline-flex items-center gap-3.5 bg-[#0F172A] px-4 py-3 rounded-xl border border-slate-800 shadow-md">
+                        <div className="w-10 h-10 rounded-lg bg-blue-950/60 border border-blue-500/30 flex items-center justify-center shrink-0">
+                          <Lock className="w-5 h-5 text-[#60A5FA]" />
                         </div>
-                        <p className="text-xs text-slate-400 font-medium mt-0.5">
-                          Free audit ({BUSINESS_CONFIG.auditTurnaround}) · Released on verified outcome or returned per Escrow terms
-                        </p>
+                        <div>
+                          <div className="font-display font-extrabold text-[15px] text-white">
+                            Starts {BUSINESS_CONFIG.startingPrice} · Held by Escrow.com
+                          </div>
+                          <p className="text-xs text-slate-400 font-medium mt-0.5">
+                            Free audit ({BUSINESS_CONFIG.auditTurnaround}) · Released on verified outcome or returned per Escrow terms
+                          </p>
+                        </div>
                       </div>
+
+                      {BUSINESS_CONFIG.trustpilotUrl.trim() && (
+                        <a
+                          href={BUSINESS_CONFIG.trustpilotUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex items-center gap-3.5 bg-gradient-to-br from-[#0F172A] to-[#0B1E18] hover:from-[#11231D] hover:to-[#0E2920] px-4 py-3 rounded-xl border border-[#00B67A]/35 hover:border-[#00B67A]/75 shadow-md hover:shadow-[0_10px_28px_-10px_rgba(0,182,122,0.4)] hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00B67A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090D16] min-h-[48px]"
+                        >
+                          <span className="w-10 h-10 rounded-lg bg-[#00B67A]/15 border border-[#00B67A]/35 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                            <Star className="w-5 h-5 text-[#00B67A] fill-[#00B67A]" />
+                          </span>
+                          <span className="flex flex-col text-left">
+                            <span className="inline-flex items-center gap-1.5 font-display font-extrabold text-[15px] text-white leading-tight whitespace-nowrap">
+                              <span>PostWipe on Trustpilot</span>
+                              <ExternalLink className="w-3.5 h-3.5 text-[#00B67A] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            </span>
+                            <span className="text-xs text-[#6EE7B7]/85 group-hover:text-[#6EE7B7] font-medium mt-0.5 leading-tight transition-colors whitespace-nowrap">
+                              Read or leave a review
+                            </span>
+                          </span>
+                        </a>
+                      )}
                     </div>
                   </div>
 
@@ -1388,6 +1413,39 @@ export function App({ initialPath }: { initialPath?: string }) {
             </div>
           </section>
 
+          {BUSINESS_CONFIG.trustpilotUrl.trim() && (
+            <section className="py-10 bg-[#090D16] border-b border-slate-800">
+              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="rounded-2xl bg-[#0F172A] border border-slate-800 px-6 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#00B67A]/15 border border-[#00B67A]/35 flex items-center justify-center shrink-0">
+                      <Star className="w-5 h-5 text-[#00B67A] fill-[#00B67A]" />
+                    </div>
+                    <div className="space-y-1">
+                      <h2 className="font-display text-lg sm:text-xl font-extrabold text-white">
+                        PostWipe Reviews on Trustpilot
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+                        Visit our Trustpilot page to read client feedback or share an honest review of your experience working with PostWipe.
+                      </p>
+                    </div>
+                  </div>
+
+                  <a
+                    href={BUSINESS_CONFIG.trustpilotUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#00B67A] hover:bg-[#009f6b] text-[#090D16] font-extrabold text-sm transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+                  >
+                    <Star className="w-4 h-4 fill-[#090D16] shrink-0" />
+                    <span>Review us on Trustpilot</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                  </a>
+                </div>
+              </div>
+            </section>
+          )}
+
           {/* SECTION 7: SIMPLIFIED FREE AUDIT INTAKE FORM */}
           <section id="audit-form" className="py-24 bg-[#0B0F19] text-white border-b border-slate-800">
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -1781,6 +1839,19 @@ export function App({ initialPath }: { initialPath?: string }) {
               <p className="text-xs text-slate-400 font-mono">
                 {BUSINESS_CONFIG.legalEntityName} · {BUSINESS_CONFIG.supportEmail}
               </p>
+
+              {BUSINESS_CONFIG.trustpilotUrl.trim() && (
+                <a
+                  href={BUSINESS_CONFIG.trustpilotUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0F172A] hover:bg-slate-800 border border-[#00B67A]/40 text-xs font-bold text-white transition-colors w-fit"
+                >
+                  <Star className="w-3.5 h-3.5 text-[#00B67A] fill-[#00B67A] shrink-0" />
+                  <span>PostWipe on Trustpilot</span>
+                  <ExternalLink className="w-3 h-3 text-[#00B67A] shrink-0" />
+                </a>
+              )}
             </div>
 
             <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs">

@@ -12,6 +12,7 @@ import {
   MapPin,
   Phone,
   ExternalLink,
+  Star,
 } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
 
@@ -224,6 +225,24 @@ export function AboutPage({
                       </a>
                     </div>
                   </div>
+
+                  {BUSINESS_CONFIG.trustpilotUrl.trim() && (
+                    <div className="flex items-start gap-3">
+                      <Star className="w-4 h-4 text-[#00B67A] fill-[#00B67A] mt-1 shrink-0" />
+                      <div>
+                        <div className="font-bold text-white">PostWipe on Trustpilot</div>
+                        <a
+                          href={BUSINESS_CONFIG.trustpilotUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs text-[#00B67A] hover:underline font-mono mt-0.5"
+                        >
+                          <span>Read or leave a review on Trustpilot</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

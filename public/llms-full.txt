@@ -1,7 +1,7 @@
 # PostWipe: Full Reference for AI Search & Answer Engines
 
 Canonical URL: https://postwipe.com/
-Last Updated: 2026-12-06
+Last Updated: 2026-12-22
 Support Email: support@postwipe.com
 
 ## 1. What PostWipe Does (and Does Not Do)
@@ -14,7 +14,7 @@ PostWipe is an independent online content removal and search deindexing assistan
 ## 2. Eligibility & Ethics Boundaries
 Every submitted URL goes through a free initial check (usually within 24 hours).
 
-Accepted categories (case-dependent):
+Accepted categories (case dependent):
 1. Doxxing and private personal information (addresses, private phone numbers, private financial or identity records).
 2. Impersonation or unauthorized use of protected trademarks/logos.
 3. Targeted harassment, threats, or coordinated brigading violating platform rules.
@@ -68,3 +68,4 @@ Deleting a Reddit post at the source removes the underlying thread or comment, b
 - Terms of Service: https://postwipe.com/terms
 - Privacy Policy: https://postwipe.com/privacy
 - About & Contact: https://postwipe.com/about
+- PostWipe on Trustpilot: https://www.trustpilot.com/review/postwipe.com

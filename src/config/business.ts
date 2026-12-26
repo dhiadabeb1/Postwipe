@@ -10,6 +10,7 @@ export interface BusinessConfig {
   intakeRoutingNote: string;
   phoneNumber: string;
   whatsAppUrl: string;
+  trustpilotUrl: string;
   startingPrice: string;
   auditTurnaround: string;
   guideAuthorName: string;
@@ -34,6 +35,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
     'Audit and call requests route via Web3Forms/FormSubmit to xboxdhia089@gmail.com; direct inquiries are also answered via support@postwipe.com and WhatsApp.',
   phoneNumber: '',
   whatsAppUrl: 'https://wa.me/21695022973',
+  trustpilotUrl: 'https://www.trustpilot.com/review/postwipe.com',
   startingPrice: 'From $300',
   auditTurnaround: 'usually within 24 hours',
   guideAuthorName: 'Dhia Dabbebi',

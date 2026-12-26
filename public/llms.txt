@@ -14,7 +14,7 @@
 
 ## Core Services & Interactive Tool
 - [Reddit Post & Comment Removal](https://postwipe.com/): Primary service submitting eligible Reddit posts and comments through official Reddit reporting and legal channels, plus Google Outdated Content Removal filings after source deletion.
-- [Free Link & Deindex Audit Checker](https://postwipe.com/audit-checker): Browser-based tool that classifies a Reddit or news URL, checks live accessibility where network rules allow, generates Google `site:` and exact phrase search checks, and prefills the free quote form.
+- [Free Link & Deindex Audit Checker](https://postwipe.com/audit-checker): Browser based tool that classifies a Reddit or news URL, checks live accessibility where network rules allow, generates Google `site:` and exact phrase search checks, and prefills the free quote form.
 - [News & Media Article Removal Help](https://postwipe.com/news-removal): Publisher correction, privacy, and takedown outreach plus Google refresh assistance for eligible online articles via Escrow.com.
 - [Review Reporting & Reputation Support](https://postwipe.com/reviews): Policy violation reporting for fake or conflict of interest reviews on third party platforms via Escrow.com.
 
@@ -43,3 +43,4 @@
 - **Support Email**: support@postwipe.com
 - **Free Audit Form**: https://postwipe.com/#audit-form
 - **WhatsApp**: https://wa.me/21695022973
+- **PostWipe on Trustpilot**: https://www.trustpilot.com/review/postwipe.com
