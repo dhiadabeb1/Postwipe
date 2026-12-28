@@ -81,7 +81,7 @@ export const ROUTE_SEO: Record<Exclude<AppPageRoute, 'insights' | 'blog'>, Route
     path: '/about',
     title: 'About & Contact PostWipe | Policy Removal via Escrow.com',
     description:
-      'Learn how PostWipe evaluates Reddit and web removal requests, how our team works through official channels, and how to contact our support desk directly.',
+      'PostWipe is a solo online reputation management practice based in Tunisia offering policy based removals via Escrow.com. Email support@postwipe.com.',
     canonicalUrl: 'https://postwipe.com/about',
     ogType: 'website',
   },
@@ -245,7 +245,17 @@ export const HOMEPAGE_ORGANIZATION_SCHEMA = {
   },
   image: 'https://postwipe.com/og-image.png',
   description:
-    'Independent pay on success online reputation management service specializing in Reddit content removal, search deindexing, and negative news article suppression via Escrow.com.',
+    'Solo online reputation management practice operated by Dhia Dabbebi in Tunis, Tunisia. Policy based takedowns for Reddit posts, comments, articles, and reviews plus Google outdated snippet refresh via Escrow.com pay on success.',
+  founder: {
+    '@type': 'Person',
+    name: BUSINESS_CONFIG.ownerOrPrincipalName,
+    jobTitle: 'Founder & Solo Operator',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Tunis',
+    addressCountry: 'TN',
+  },
   email: BUSINESS_CONFIG.supportEmail,
   priceRange: 'From $300',
   areaServed: 'Worldwide',

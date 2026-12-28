@@ -1,6 +1,6 @@
 # PostWipe
 
-> PostWipe (https://postwipe.com) is an independent online content removal and search deindexing assistance service focused primarily on eligible Reddit posts and comments, with secondary support for negative news articles and policy violating reviews. We review submitted URLs against platform rules and applicable law, submit structured requests through official reporting and legal channels, and settle engagements on a pay on success basis via Escrow.com (starting from $300 for single comment scopes). Outcomes depend on third party platforms and search engines and are not guaranteed.
+> PostWipe (https://postwipe.com) is a solo online reputation management practice operated by Dhia Dabbebi and based in Tunis, Tunisia. PostWipe focuses on policy based removal requests for eligible Reddit posts and comments, online news articles, and policy violating reviews, followed by Google outdated snippet refresh requests after source removal. Engagements settle on a pay on success basis via Escrow.com (starting from $300 for single comment scopes). Outcomes depend on third party platforms and search engines and are not guaranteed.
 
 ## Eligibility & Ethics
 - **What we accept**: Content that appears to violate Reddit Rules or applicable law, such as doxxing or personal identifying information, impersonation, targeted harassment, nonconsensual intimate or private media, copyright or trademark infringement, or actionable defamation.

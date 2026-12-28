@@ -1,91 +1,13 @@
 <!doctype html>
 <html lang="en" class="scroll-smooth bg-[#090D16]">
   <head>
-    <script>
-      (function () {
-        try {
-          var desc =
-            Object.getOwnPropertyDescriptor(window, 'fetch') ||
-            Object.getOwnPropertyDescriptor(Window.prototype, 'fetch');
-          if (desc && desc.get && !desc.set && desc.configurable !== false) {
-            var currentFetch = window.fetch.bind(window);
-            Object.defineProperty(window, 'fetch', {
-              configurable: true,
-              enumerable: true,
-              get: function () {
-                return currentFetch;
-              },
-              set: function (fn) {
-                if (typeof fn === 'function') {
-                  currentFetch = fn;
-                }
-              },
-            });
-          }
-        } catch (e) {
-          // Ignore if descriptor cannot be modified
-        }
-
-        window.addEventListener(
-          'error',
-          function (event) {
-            var msg = event && event.message ? String(event.message) : '';
-            var file = event && event.filename ? String(event.filename) : '';
-            if (
-              msg.indexOf('Cannot set property fetch') !== -1 ||
-              file.indexOf('chrome-extension://') !== -1 ||
-              file.indexOf('moz-extension://') !== -1
-            ) {
-              event.stopImmediatePropagation();
-              event.preventDefault();
-              return false;
-            }
-          },
-          true
-        );
-      })();
-    </script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H22W3JWG9V"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-H22W3JWG9V');
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
-    <script>
-      if (
-        window.location.protocol === 'http:' &&
-        window.location.hostname !== 'localhost' &&
-        window.location.hostname !== '127.0.0.1'
-      ) {
-        window.location.replace(
-          'https://' +
-            window.location.host +
-            window.location.pathname +
-            window.location.search +
-            window.location.hash
-        );
-      }
-    </script>
     <title>Reddit Post Removal Service | Escrow Protected | PostWipe</title>
-    <!-- Standard & Google-specific Favicon Links (Multiple of 48px square required by Googlebot) -->
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#090D16" />
     <link rel="canonical" href="https://postwipe.com/" />
     <meta name="description" content="Submit a Reddit post or comment for free eligibility review. We file via official Reddit reporting and legal channels, using Escrow.com pay on success." />
     <meta name="keywords" content="postwipe, reddit post removal service, remove reddit comment, reddit content policy reporting, google outdated content removal, escrow content removal" />
+    <meta name="author" content="Dhia Dabbebi" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://postwipe.com/" />
@@ -96,10 +18,12 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="PostWipe pay on success content removal via Escrow.com" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Reddit Post Removal Service | Escrow Protected | PostWipe" />
     <meta name="twitter:description" content="Submit a Reddit post or comment for free eligibility review. We file via official Reddit reporting and legal channels, using Escrow.com pay on success." />
     <meta name="twitter:image" content="https://postwipe.com/og-image.png" />
+    <meta name="twitter:image:alt" content="PostWipe pay on success content removal via Escrow.com" />
     <script id="postwipe-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -125,7 +49,17 @@
               "height": 96
             },
             "image": "https://postwipe.com/og-image.png",
-            "description": "Independent content removal assistance service focused on eligible Reddit posts and comments, policy violating reviews, and search snippet refresh requests via Escrow.com pay on success.",
+            "description": "Solo online reputation management practice operated by Dhia Dabbebi in Tunis, Tunisia. Policy based takedowns for Reddit posts, comments, articles, and reviews plus Google outdated snippet refresh via Escrow.com pay on success.",
+            "founder": {
+              "@type": "Person",
+              "name": "Dhia Dabbebi",
+              "jobTitle": "Founder & Solo Operator"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Tunis",
+              "addressCountry": "TN"
+            },
             "email": "support@postwipe.com",
             "priceRange": "From $300",
             "areaServed": "Worldwide",
@@ -136,12 +70,67 @@
               "availableLanguage": ["English"]
             },
             "knowsAbout": [
+              "Reddit Content Removal",
+              "Google Search Deindexing",
+              "Negative News Article Suppression",
               "Reddit Content Policy Reporting",
               "Reddit Legal & Privacy Removal Requests",
-              "Google Outdated Content Removal Requests",
-              "Online Defamation & Harassment Policy Evaluation",
-              "Escrow.com Pay on Success Transactions"
-            ]
+              "Escrow.com Pay on Success Protection"
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Pay on Success Content Removal Services (Escrow.com)",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "@id": "https://postwipe.com/#reddit-service",
+                    "name": "Reddit Content Removal",
+                    "serviceType": "Reddit Policy & Legal Removal Filing Assistance",
+                    "provider": { "@id": "https://postwipe.com/#organization" },
+                    "url": "https://postwipe.com/remove-reddit-post-from-google",
+                    "description": "Targeted removal requests for eligible Reddit posts and comments submitted through official Reddit reporting and legal channels via Escrow.com pay on success."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "@id": "https://postwipe.com/google-search-deindexing-service#service",
+                    "name": "Search Deindexing",
+                    "serviceType": "Google Outdated Content & Privacy Search Deindexing",
+                    "provider": { "@id": "https://postwipe.com/#organization" },
+                    "url": "https://postwipe.com/google-search-deindexing-service",
+                    "description": "Post removal Google Outdated Content filings and eligible privacy/legal search deindexing submissions backed by Escrow.com."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "@id": "https://postwipe.com/suppress-negative-news-articles#service",
+                    "name": "News Suppression & Publisher Removal",
+                    "serviceType": "Publisher Outreach, Corrections & Search Suppression",
+                    "provider": { "@id": "https://postwipe.com/#organization" },
+                    "url": "https://postwipe.com/suppress-negative-news-articles",
+                    "description": "Editorial correction, privacy outreach, and search suppression support for eligible negative news coverage via Escrow.com pay on success."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "@id": "https://postwipe.com/reviews#service",
+                    "name": "Review Reporting & Reputation Support",
+                    "serviceType": "Platform Policy Review Reporting",
+                    "provider": { "@id": "https://postwipe.com/#organization" },
+                    "url": "https://postwipe.com/reviews",
+                    "description": "Evaluation and reporting of fake, conflict of interest, or policy violating reviews across Google Maps, Trustpilot, Glassdoor, and Sitejabber via Escrow.com."
+                  }
+                }
+              ]
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -201,6 +190,85 @@
             ]
           }
         ]
+      }
+    </script>
+    <!-- Standard & Google-specific Favicon Links (Multiple of 48px square required by Googlebot) -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#090D16" />
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+    <script>
+      (function () {
+        try {
+          var desc =
+            Object.getOwnPropertyDescriptor(window, 'fetch') ||
+            Object.getOwnPropertyDescriptor(Window.prototype, 'fetch');
+          if (desc && desc.get && !desc.set && desc.configurable !== false) {
+            var currentFetch = window.fetch.bind(window);
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get: function () {
+                return currentFetch;
+              },
+              set: function (fn) {
+                if (typeof fn === 'function') {
+                  currentFetch = fn;
+                }
+              },
+            });
+          }
+        } catch (e) {
+          // Ignore if descriptor cannot be modified
+        }
+
+        window.addEventListener(
+          'error',
+          function (event) {
+            var msg = event && event.message ? String(event.message) : '';
+            var file = event && event.filename ? String(event.filename) : '';
+            if (
+              msg.indexOf('Cannot set property fetch') !== -1 ||
+              file.indexOf('chrome-extension://') !== -1 ||
+              file.indexOf('moz-extension://') !== -1
+            ) {
+              event.stopImmediatePropagation();
+              event.preventDefault();
+              return false;
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H22W3JWG9V"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-H22W3JWG9V');
+    </script>
+    <script>
+      if (
+        window.location.protocol === 'http:' &&
+        window.location.hostname !== 'localhost' &&
+        window.location.hostname !== '127.0.0.1'
+      ) {
+        window.location.replace(
+          'https://' +
+            window.location.host +
+            window.location.pathname +
+            window.location.search +
+            window.location.hash
+        );
       }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

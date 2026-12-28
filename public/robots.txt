@@ -2,35 +2,46 @@
 
 User-agent: Googlebot
 Allow: /
+Allow: /about
 
 User-agent: GPTBot
 Allow: /
+Allow: /about
 
 User-agent: ChatGPT-User
 Allow: /
+Allow: /about
 
 User-agent: OAI-SearchBot
 Allow: /
+Allow: /about
 
 User-agent: ClaudeBot
 Allow: /
+Allow: /about
 
 User-agent: Claude-Web
 Allow: /
+Allow: /about
 
 User-agent: anthropic-ai
 Allow: /
+Allow: /about
 
 User-agent: PerplexityBot
 Allow: /
+Allow: /about
 
 User-agent: Perplexity-User
 Allow: /
+Allow: /about
 
 User-agent: Bingbot
 Allow: /
+Allow: /about
 
 User-agent: *
 Allow: /
+Allow: /about
 
 Sitemap: https://postwipe.com/sitemap.xml
